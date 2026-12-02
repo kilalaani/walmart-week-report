@@ -1,0 +1,1089 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>沃尔玛销量与库存周报</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f8;color:#17253a;font:14px/1.5 "Microsoft YaHei",system-ui,sans-serif}
+[hidden]{display:none!important}.wrap{width:min(92%,1680px);margin-inline:auto}header{background:#fff;border-bottom:1px solid #dce4ef}.top{padding:20px 0 16px}.brand,.controls,.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.mark{display:grid;place-items:center;background:#1858cc;color:white;border-radius:9px;width:36px;height:36px;font-weight:800}.brand h1{font-size:20px;margin:0}.muted,#date-range,#upload-status,caption{color:#53657d}#date-range{margin:3px 0 0}.site{margin-left:auto}.pill{padding:5px 10px;border-radius:7px;background:#edf3ff;color:#174493;font-weight:650}.controls{margin-top:14px;align-items:start}
+form{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:end;flex:1}label{display:grid;gap:4px;min-width:0}button,input,select{font:inherit;color:inherit;border:1px solid #cbd7e6;border-radius:6px;background:#fff;padding:6px 9px;max-width:100%}input[type=file]{width:206px}button{cursor:pointer}.primary{background:#087950;color:#fff;border-color:#087950}#upload-status{width:100%;margin:0;overflow-wrap:anywhere}main{padding:20px 0 32px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:0 0 20px}.card,section{background:#fff;border:1px solid #dce4ef;border-radius:10px;box-shadow:0 1px 2px #12273c12}.card{border-left:3px solid #2364df;padding:12px 14px}.card>div:first-child{color:#53657d}.value{margin-top:6px;font-size:24px;font-weight:750}.section-title{padding:12px 16px}h2{font-size:16px;margin:0}.toolbar{padding:10px 16px;background:#f8fafd;border-block:1px solid #dce4ef}.toolbar label:last-child{flex:1 1 230px}.scroll{overflow:auto;max-height:65vh}table{width:100%;min-width:2200px;table-layout:fixed;border-spacing:0;white-space:nowrap}caption{text-align:left;padding:8px 14px;background:#f1f5fb}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e4eaf2;vertical-align:top}th{position:sticky;top:0;background:#f3f6fb;z-index:1}th:nth-child(2){width:120px}th:first-child{width:58px}th,td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}th:nth-child(10),th:nth-child(16),th:nth-child(22){width:125px}td:nth-child(6){font-weight:700}td:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}tbody tr:nth-child(even){background:#fafcff}tbody tr:hover{background:#fff0f6}summary{cursor:pointer}details ul{margin:6px 0;padding-left:18px}@media(max-width:660px){.wrap{width:calc(100% - 24px)}.site{margin-left:0}input[type=file]{width:100%}.controls,form{display:grid}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rating-low{color:#ff0000}.rating-mid{color:#fdcc07}.rating-high{color:#08783e}.report-file{width:206px;max-width:100%}.file-chip{position:relative;margin-top:5px;padding:5px 30px 5px 8px;border:1px solid #d3e1f5;border-radius:6px;background:#edf3ff;overflow-wrap:anywhere}.file-chip button{position:absolute;top:2px;right:3px;border:0;background:transparent;padding:0 5px;line-height:1.4;font-size:16px}.report-actions{display:flex;align-self:flex-start;gap:8px;padding-top:25px}button:disabled{opacity:.55;cursor:default}th:nth-child(3){width:125px}th:nth-child(5){width:170px}th:nth-child(4){width:105px}td:nth-child(3),td:nth-child(4),td:nth-child(5){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-shell{display:grid;grid-template-columns:180px minmax(0,1fr);min-height:100vh}
+.side-nav{position:sticky;top:0;align-self:start;min-height:100vh;padding:22px 14px;background:#fff;border-right:1px solid #dce4ef}
+.side-nav strong{display:block;margin:0 8px 18px;color:#174493}.side-nav button{display:block;width:100%;text-align:left;margin-bottom:6px;border-color:transparent;padding:9px 12px}.side-nav button[aria-current=page]{background:#edf3ff;color:#174493;font-weight:700;border-color:#dce7ff}
+.workspace{min-width:0}.empty-board{padding:20px}.empty-board p{margin-bottom:0}
+@media(max-width:660px){.app-shell{grid-template-columns:minmax(0,1fr)}.side-nav{position:static;min-height:0;display:flex;gap:4px;padding:8px;border-right:0;border-bottom:1px solid #dce4ef}.side-nav strong{display:none}.side-nav button{margin:0;text-align:center}}
+.pricing-table{width:1743px;min-width:0}.pricing-table thead th:nth-child(n){width:auto}.pricing-table td:nth-child(n){font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pricing-table td:nth-child(5){font-weight:700}
+#pricing-scroll{max-height:none}#pricing-filters{align-items:end;margin-bottom:10px}#pricing-filters label:last-of-type{flex:0 1 auto}#pricing-count{font-size:13px;margin:10px 0 0}#inventory-scroll{max-height:none}.inventory-table{width:2790px;min-width:0}.inventory-table thead th:nth-child(n){width:auto}.inventory-table td:nth-child(n){font-weight:400}#inventory-count{font-size:13px;margin:10px 0 0}.inventory-filters{align-items:end;margin-bottom:10px}.inventory-filters label:last-of-type{flex:0 1 auto}.inventory-summary{margin:14px 0;padding:14px;border:1px solid #dce4ef;border-radius:8px;background:#fafcff}.age-heading,.age-chart{display:flex;align-items:center;gap:14px}.age-heading{justify-content:space-between;margin-bottom:12px}.age-switch{display:flex;gap:4px}.age-switch button[aria-pressed=true]{background:#1858cc;color:white;border-color:#1858cc}.age-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}.age-table{width:100%;min-width:350px}.age-table th:nth-child(n){width:auto}.age-chart{justify-content:center;flex-wrap:wrap}.age-chart p{margin:6px 0}.age-chart p:before{content:'';display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:#2364df}.age-chart p:last-child:before{background:#e88b33}#age-pie{width:132px;aspect-ratio:1;border-radius:50%;background:#e4eaf2}@media(max-width:850px){.age-grid{grid-template-columns:minmax(0,1fr)}}
+.download-path{display:block;margin-top:4px;font-size:13px}.monthly-table{min-width:1400px}.monthly-table th:nth-child(n){width:auto}.monthly-table th:nth-child(2){width:180px}.monthly-table td:nth-child(n){font-weight:400}.goal-panel{padding:14px;margin:12px 0 18px;background:#fafcff}.goal-head{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.goal-head form{flex:0 1 auto;align-items:end}.goal-head input{width:135px}.goal-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin:12px 0}.goal-cards>div{background:#eef3fa;border-radius:7px;padding:9px 11px}.goal-cards span{color:#53657d}.goal-cards strong{display:block;margin-top:4px;font-size:17px}.goal-track{position:relative;height:8px;background:#e2e9f4;border-radius:6px}.goal-track div{height:100%;background:#2468d7;border-radius:6px}.goal-track span{position:absolute;top:-2px;height:12px;width:2px;background:#17253a}.goal-panel p{margin:8px 0 0;font-size:13px}.report-table{min-width:2484px}.report-table th:nth-child(n){width:auto}.report-table{min-width:2600px}.report-table thead th{overflow:visible;text-overflow:clip}.report-table thead th:nth-child(11),.report-table thead th:nth-child(14),.report-table thead th:nth-child(17),.report-table thead th:nth-child(19),.report-table thead th:nth-child(20),.report-table thead th:nth-child(21),.report-table thead th:nth-child(23){width:120px}.tag-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.report-table{min-width:2750px}.report-table th:nth-child(6){width:155px}.report-table td:nth-child(6){font-weight:400}.report-table td:nth-child(7){font-weight:700}.product-tag-input{width:100%;font-size:inherit;padding:4px 6px}.seasonal-table{min-width:320px;width:100%;table-layout:auto}.seasonal-table th:first-child,.seasonal-table th:nth-child(2){width:auto}.seasonal-table{min-width:1080px;table-layout:fixed}.seasonal-table th:nth-child(2){width:95px}.seasonal-table th:nth-child(5),.seasonal-table th:nth-child(6){width:90px}.seasonal-table td:nth-child(5){font-weight:700}.seasonal-table td:nth-child(6){font-weight:400}.seasonal-table th:nth-child(3){width:155px}.seasonal-table th:nth-child(4){width:180px}.seasonal-copy{margin-top:20px}.seasonal-copy label{display:block;font-weight:700;margin-bottom:8px}#seasonal-text{display:block;width:100%;resize:vertical;padding:10px;border:1px solid #cbd7e6;border-radius:6px;font:inherit;color:inherit;background:#fff}.sales-trend-up,.sales-trend-down{margin-left:5px;font-size:12px;font-weight:700}.sales-trend-up{color:#ff0000}.sales-trend-up::before{content:"↑"}.sales-trend-down{color:#08783e}.sales-trend-down::before{content:"↓"}.report-table{min-width:3050px}.report-table th.report-sortable{width:120px}.report-sort-arrows{display:inline-grid;vertical-align:middle;margin-left:5px}.report-sort-arrows button{font-size:9px;line-height:9px;padding:1px 4px;border:0;background:none;color:#53657d}.report-sort-arrows button[aria-pressed=true]{color:#1756cb;background:#e3edff}.report-table th#report-wfs-stock{width:145px}.seasonal-tag-field{display:grid;gap:4px}#seasonal-tags{min-width:140px;height:76px;overflow:auto;padding:3px;border:1px solid #cbd7e6;border-radius:6px;background:#fff}#seasonal-tags button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;border:0;padding:2px 6px;text-align:left}#seasonal-tags button[aria-pressed=true]{background:#edf3ff;color:#174493}#seasonal-tags button::after{content:"✓";visibility:hidden}#seasonal-tags button[aria-pressed=true]::after{visibility:visible}#monthly-cover-limit{width:115px}.monthly-table td.monthly-rating{font-weight:700}#age-legend p::before{background:var(--age-color)}</style>
+<div class="app-shell">
+<nav class="side-nav" aria-label="看板导航"><strong>沃尔玛看板</strong><button type="button" data-board="reports" aria-current="page">报表导入</button><button type="button" data-board="monthly">业绩看板</button><button type="button" data-board="pricing">价格和促销</button><button type="button" data-board="inventory">库存</button><button type="button" data-board="seasonal">标签产品销量汇总</button></nav>
+<div class="workspace"><div id="board-reports"><header><div class="wrap top"><div class="brand"><span class="mark" aria-hidden="true">W</span><div><h1>沃尔玛周报分析看板</h1><p id="date-range" hidden></p></div><span class="site pill">美国站 · USD</span></div>
+<div class="controls"><div id="period-control" hidden><label>分析周<select id="week"></select></label></div><form id="uploads" autocomplete="off"><div class="report-file"><label>销量统计表（必传）<input id="sales-file" type="file" accept=".xlsx" aria-required="true"></label><small class="download-path" style="color:#1e54a0">领星 → 统计 → 销量统计</small><div class="file-chip" id="sales-file-chip" hidden><span></span><button type="button" aria-label="移除报表">×</button></div></div><div class="report-file"><label>WFS库存表（必传）<input id="stock-file" type="file" accept=".xlsx" aria-required="true"></label><small class="download-path" style="color:#087342">领星 → 平台仓 → WFS库存</small><div class="file-chip" id="stock-file-chip" hidden><span></span><button type="button" aria-label="移除报表">×</button></div></div><div class="report-file"><label>全仓明细（必传）<input id="local-file" type="file" accept=".xlsx" aria-required="true"></label><small class="download-path" style="color:#7142a4">领星 → 仓库 → 全仓明细 → 下载孙行数据</small><div class="file-chip" id="local-file-chip" hidden><span></span><button type="button" aria-label="移除报表">×</button></div></div><div class="report-file"><label>Walmart 在线列表（必传）<input id="online-file" type="file" accept=".xlsx" aria-required="true"></label><small class="download-path" style="color:#9e491b">领星 → 销售 → 平台商品 → Walmart</small><div class="file-chip" id="online-file-chip" hidden><span></span><button type="button" aria-label="移除报表">×</button></div></div><div class="report-file"><label>Walmart产品表现表（选传，可多选）<input id="performance-file" type="file" accept=".xlsx" multiple></label><small class="download-path" style="color:#a32a62">领星 → 统计 → Walmart产品表现</small><div class="file-chip" id="performance-file-chip" hidden><span></span><button type="button" aria-label="移除产品表现表">×</button></div></div><div class="report-actions"><button class="primary" id="refresh">更新看板</button><button type="button" id="save-data" disabled>保存数据</button></div><p id="upload-status" role="status">选齐四份必传 .xlsx 后自动显示结果。点击「保存数据」可在此浏览器恢复。</p></form></div></div></header>
+<main class="wrap"><div id="analysis" hidden><div id="cards" class="cards"></div>
+<section><div class="section-title"><div class="tag-heading"><h2>产品表现明细</h2><button type="button" class="primary" id="save-product-tags">保存标签</button></div><div id="product-tag-status" class="muted" role="status"></div><div class="muted">广告指标按日期区间完全匹配的 Walmart 产品表现表展示。可同时选择本周和上周的导出文件。30天日均需导入产品表现表，悬停表头可查看来源。</div></div><div class="toolbar"><label>店铺<select id="shop"><option value="">全部店铺</option><option>Walmart-07-US</option><option>Walmart-21-US</option></select></label><label>产品负责人<select id="owner"></select></label><label>排序<select id="sort"><option value="units">销量降序</option><option value="money">销售额降序</option></select></label><label>搜索<input id="query" placeholder="商品名、Item ID、SKU 或 MSKU"></label></div><div class="scroll"><table class="report-table"><caption id="count"></caption><colgroup><col style="width:58px"><col style="width:120px"><col style="width:125px"><col style="width:105px"><col style="width:170px"><col style="width:72px"><col style="width:85px"><col style="width:102px"><col style="width:102px"><col style="width:125px"><col style="width:108px"><col style="width:145px"><col style="width:102px"><col style="width:113px"><col style="width:102px"><col style="width:125px"><col style="width:112px"><col style="width:105px"><col style="width:113px"><col style="width:113px"><col style="width:108px"><col style="width:125px"><col style="width:120px"></colgroup><thead><tr><th>排名</th><th>商品</th><th>Item ID</th><th>SKU</th><th>MSKU</th><th>产品标签</th><th>评分</th><th>评论数</th><th id="current-units">本周销量</th><th id="previous-units">上周销量</th><th>销售额</th><th id="report-wfs-stock">WFS可售</th><th title="取 WFS 库存表的标发在途(数量)">在途</th><th title="按店铺和 SKU 汇总清溪仓可用量；未标店铺的库存不计入">本地可用</th><th id="average-heading" title="来源：Walmart 产品表现表的 30天日均">30天日均</th><th title="WFS 可用量 ÷ 日均销量">可售天数</th><th>广告花费</th><th>本周Tacos</th><th title="本周销量与上周销量比较">环比上周</th><th>本周ACOS</th><th>上周ACOS</th><th title="广告订单量 ÷ 点击量">本周CVR</th><th>广告销售额</th><th>广告单占比</th></tr></thead><tbody id="rows"></tbody></table></div></section></div></main></div><div id="board-monthly" class="wrap" hidden><main><section class="empty-board"><h2>业绩看板</h2><p id="monthly-period" class="muted"></p><p id="monthly-status" class="muted">请先在「报表导入」导入报表。</p><section class="goal-panel" aria-labelledby="goal-title">
+ <div class="goal-head"><h2 id="goal-title">每月目标进度</h2><form id="goal-form">
+  <div><button type="button" id="goal-fetch-fx">获取实时汇率</button><div id="goal-fx-status" class="muted" role="status">USD/CNY 未获取</div></div><label>目标毛利润（人民币）<input id="goal-target" type="number" min="0.01" step="0.01"></label>
+  <label>已统计天数<input id="goal-days" type="number" min="0" step="1" placeholder="自动"></label>
+  <button type="submit" class="primary">保存目标</button>
+ </form></div>
+ <div class="goal-cards"><div><span>月份</span><strong id="goal-view-month">—</strong></div><div><span>目标毛利润</span><strong id="goal-view-target">—</strong></div><div><span>当前毛利润</span><strong id="goal-view-actual">—</strong></div><div><span>完成进度</span><strong id="goal-view-progress">—</strong></div><div><span>应完成进度</span><strong id="goal-view-expected">—</strong></div></div>
+ <div id="goal-track" class="goal-track" role="img" aria-label="完成进度"><div id="goal-fill"></div><span id="goal-marker"></span></div>
+ <p id="goal-status" class="muted" role="status">当前毛利润为估算值，按销售额 × 16% × USD/CNY 汇率计算。竖线表示应完成进度。</p>
+</section><div id="monthly-cards" class="cards" aria-live="polite">
+ <div class="card"><div>销售额</div><div id="monthly-total-sales" class="value">—</div></div>
+ <div class="card"><div>销量</div><div id="monthly-total-units" class="value">—</div></div>
+ <div class="card"><div>广告花费</div><div id="monthly-total-ads" class="value">—</div><div id="monthly-ads-note" class="muted"></div></div>
+ <div class="card" title="广告花费合计 ÷ 广告销售额合计"><div>ACOS</div><div id="monthly-acos" class="value">—</div><div id="monthly-acos-note" class="muted"></div></div>
+ <div class="card" title="已匹配商品的广告花费合计 ÷ 这些商品的销售额合计"><div>Tacos</div><div id="monthly-tacos" class="value">—</div><div id="monthly-tacos-note" class="muted"></div></div>
+ </div><div class="toolbar inventory-filters"><label>月份<select id="monthly-month"></select></label><label>店铺<select id="monthly-shop"></select></label><label>产品负责人<select id="monthly-owner"></select></label><label>WFS可售&gt;0<select id="monthly-available"><option value="">不限</option><option value="yes">是（大于 0）</option><option value="no">否（小于或等于 0）</option></select></label><label>可售天数 &lt;<input id="monthly-cover-limit" type="number" min="0" step="1" placeholder="输入天数"></label><button type="button" class="primary" id="monthly-apply">确认筛选</button><button type="button" id="monthly-clear">取消筛选</button></div><div id="monthly-scroll" class="scroll" hidden><table class="monthly-table"><thead><tr><th>店铺</th><th>MSKU</th><th>评分</th><th>评论数</th><th>销量</th><th id="monthly-average-heading">30天日均</th><th>WFS可售</th><th title="WFS 库存表的标发在途(数量)">在途</th><th title="WFS 可售量 ÷ 当月日均销量">可售天数</th><th>销售额</th><th>广告花费</th><th title="ACOS：广告花费 ÷ 广告销售额">AOCS</th><th>广告单占比</th></tr></thead><tbody id="monthly-rows"></tbody></table></div></section></main></div><div id="board-pricing" class="wrap" hidden><main><section class="empty-board"><h2>价格和促销</h2><p id="pricing-status" class="muted">请在「报表导入」导入报表，价格和促销数据取自 Walmart 在线列表。</p><div class="toolbar" id="pricing-filters"><label>店铺<select id="pricing-shop"></select></label><label>产品负责人<select id="pricing-owner"></select></label><label>MSKU 搜索<input id="pricing-msku" type="search" placeholder="输入 MSKU"></label><label>促销截止时间<select id="pricing-deadline"><option value="">不限</option><option value="14">未来 14 天内</option><option value="7">未来 7 天内</option><option value="3">未来 3 天内</option></select></label><button type="button" class="primary" id="pricing-apply">确认筛选</button><button type="button" id="pricing-clear">取消筛选</button></div><div id="pricing-scroll" class="scroll" hidden><table class="pricing-table"><colgroup><col style="width:150px"><col style="width:165px"><col style="width:260px"><col style="width:115px"><col style="width:68px"><col style="width:85px"><col style="width:100px"><col style="width:110px"><col style="width:100px"><col style="width:130px"><col style="width:100px"><col style="width:180px"><col style="width:180px"></colgroup><thead><tr><th scope="col">店铺</th><th scope="col">MSKU</th><th scope="col">标题</th><th scope="col">状态</th><th scope="col">评分</th><th scope="col">评论数</th><th scope="col">价格</th><th scope="col" title="已导入的 WFS 库存快照">WFS可售</th><th scope="col">促销价</th><th scope="col">促销类型</th><th scope="col">划线价</th><th scope="col">促销开始时间</th><th scope="col">促销结束时间</th></tr></thead><tbody id="pricing-rows"></tbody></table></div><p id="pricing-count" class="muted" aria-live="polite">已展示 0 行数据</p></section></main></div><div id="board-inventory" class="wrap" hidden><main><section class="empty-board"><h2>库存</h2><p class="muted">数据来自「报表导入」中的 WFS 库存表。</p><div class="inventory-summary">
+ <div class="age-heading"><h2>库存库龄汇总</h2><div class="age-switch" role="group" aria-label="库龄统计单位"><button type="button" id="age-quantity" aria-pressed="true">数量</button><button type="button" id="age-cost" aria-pressed="false">成本</button></div></div>
+ <div class="age-grid">
+  <div class="scroll"><table class="age-table"><thead><tr><th scope="col">店铺</th><th scope="col">3个月内库龄</th><th scope="col">超3个月库龄</th></tr></thead><tbody id="age-rows"></tbody></table></div>
+  <div class="age-chart"><div id="age-pie" role="img" aria-label="暂无库龄数据"></div><div id="age-legend"></div></div>
+ </div>
+</div><div class="toolbar inventory-filters"><label>店铺<select id="inventory-shop"></select></label><label>产品负责人<select id="inventory-owner"></select></label><label>商品状态<select id="inventory-state"></select></label><label>WFS可售&gt;0<select id="inventory-available"><option value="">不限</option><option value="yes">是（大于 0）</option><option value="no">否（小于或等于 0）</option></select></label><label>WFS在仓近30天无销量<select id="inventory-no-sales"><option value="">不限</option><option value="yes">仅看在仓无销量</option></select></label><button type="button" class="primary" id="inventory-apply">确认筛选</button><button type="button" id="inventory-clear">取消筛选</button></div><p id="inventory-no-sales-status" class="muted" role="status" hidden></p><div id="inventory-scroll" class="scroll" hidden><table class="inventory-table"><colgroup><col style="width:150px"><col style="width:165px"><col style="width:240px"><col style="width:110px"><col style="width:100px"><col style="width:125px"><col style="width:145px"><col style="width:145px"><col style="width:165px"><col style="width:170px"><col style="width:165px"><col style="width:170px"><col style="width:170px"><col style="width:175px"><col style="width:170px"><col style="width:175px"><col style="width:125px"><col style="width:125px"></colgroup><thead><tr><th scope="col">店铺</th><th scope="col">MSKU</th><th scope="col">品名</th><th scope="col">商品状态</th><th scope="col">WFS可售</th><th scope="col">WFS可售成本</th><th scope="col">3个月内库龄数量</th><th scope="col">3个月内库龄成本</th><th scope="col">3-6个月内库龄数量</th><th scope="col">3-6个月内库龄(成本)</th><th scope="col">6-9个月内库龄数量</th><th scope="col">6-9个月内库龄(成本)</th><th scope="col">9-12个月内库龄数量</th><th scope="col">9-12个月内库龄(成本)</th><th scope="col">超12个月内库龄数量</th><th scope="col">超12个月内库龄(成本)</th><th scope="col">总库存(数量)</th><th scope="col">总库存(成本)</th></tr></thead><tbody id="inventory-rows"></tbody></table></div><p id="inventory-count" class="muted" aria-live="polite">已展示 0 行数据</p></section></main></div><div id="board-seasonal" class="wrap" hidden><main><section class="empty-board"><h2>标签产品销量汇总</h2><div class="toolbar inventory-filters"><label>月份<select id="seasonal-month"></select></label><div class="seasonal-tag-field"><span id="seasonal-tags-label">产品标签（可多选）</span><div id="seasonal-tags" role="group" aria-labelledby="seasonal-tags-label"></div></div><label>店铺<select id="seasonal-shop"></select></label><label>产品负责人<select id="seasonal-owner"></select></label><button type="button" class="primary" id="seasonal-apply">确认筛选</button><button type="button" id="seasonal-clear">取消筛选</button></div><p id="seasonal-status" class="muted" role="status"></p><div class="scroll"><table class="seasonal-table"><thead><tr><th scope="col">店铺</th><th scope="col">品名</th><th scope="col">MSKU</th><th scope="col">产品标签</th><th scope="col">评分</th><th scope="col">评论数</th><th scope="col">销量</th><th scope="col" title="已导入的 WFS 库存快照">WFS可售</th><th scope="col" title="WFS 库存表的标发在途(数量)">在途</th><th scope="col">销售额</th></tr></thead><tbody id="seasonal-rows"></tbody></table></div></section><section class="empty-board seasonal-copy"><label for="seasonal-text">MSKU 销量明细</label><textarea id="seasonal-text" rows="7" readonly placeholder="没有符合筛选条件的 MSKU"></textarea></section></main></div></div></div>
+<script>
+const el=id=>document.getElementById(id);
+const productTagKey='walmart-product-tags';
+let productTags=new Map();
+try{productTags=new Map(JSON.parse(localStorage.getItem(productTagKey))||[]);}catch{}
+el('save-product-tags').addEventListener('click',()=>{
+ const status=el('product-tag-status');
+ try{
+  localStorage.setItem(productTagKey,JSON.stringify([...productTags]));
+  status.textContent='已保存 '+productTags.size+' 条产品标签。';
+ }catch{status.textContent='标签保存失败，请重试。';}
+});
+const boardButtons=[...document.querySelectorAll('.side-nav [data-board]')];
+for(const button of boardButtons)button.addEventListener('click',()=>{
+ for(const entry of boardButtons){
+  const active=entry===button;
+  el('board-'+entry.dataset.board).hidden=!active;
+  if(active)entry.setAttribute('aria-current','page');
+  else entry.removeAttribute('aria-current');
+ }
+ if(button.dataset.board==='monthly')renderMonthly();
+ if(button.dataset.board==='seasonal')renderSeasonal();
+});
+let d;
+const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+const percent=new Intl.NumberFormat('zh-CN',{style:'percent',maximumFractionDigits:2});
+const daily=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:2});
+const dayMs=86400000;
+let periods,own,owners,transit;
+const shiftDay=(day,n)=>new Date(Date.parse(day)+n*dayMs).toISOString().slice(0,10);
+const priorPeriodStart=day=>shiftDay(day,-7-((new Date(day+'T00:00:00Z').getUTCDay()+6)%7));
+let pricingRows=[];
+function setSelectOptions(id,label,values){
+ const select=el(id), chosen=select.value;
+ const options=[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
+ select.replaceChildren(new Option(label,''),...options.map(value=>new Option(value,value)));
+ select.value=options.includes(chosen)?chosen:'';
+}
+function refreshPricingOwners(){
+ const shop=el('pricing-shop').value;
+ setSelectOptions('pricing-owner','全部负责人',pricingRows.filter(row=>!shop||row[0]===shop).flatMap(row=>row[12]));
+}
+function setPricingRows(rows){
+ pricingRows=rows;
+ setSelectOptions('pricing-shop','全部店铺',rows.map(row=>row[0]));
+ refreshPricingOwners();
+ renderPricing();
+}
+const chinaDate=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'});
+function renderPricing(){
+ const shop=el('pricing-shop').value, owner=el('pricing-owner').value;
+ const query=el('pricing-msku').value.trim().toLowerCase();
+ const days=el('pricing-deadline').value;
+ const today=chinaDate.format(new Date());
+ const through=days?shiftDay(today,Number(days)):'';
+ const rows=pricingRows.filter(row=>{
+  const end=row[11]?.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+  return (!shop||row[0]===shop)&&(!owner||row[12].includes(owner))
+   &&(!query||row[1].toLowerCase().includes(query))
+   &&(!days||(end&&end>=today&&end<=through));
+ });
+ el('pricing-count').textContent='已展示 '+rows.length+' 行数据';
+ el('pricing-scroll').hidden=!rows.length;
+ el('pricing-status').textContent=rows.length?'数据来自 Walmart 在线列表。':pricingRows.length?'没有符合筛选条件的商品。':'暂无价格和促销数据，请在「报表导入」导入报表。';
+ el('pricing-rows').replaceChildren(...rows.map(row=>{
+  const tr=node('tr','');
+  for(const [index,value] of [...row.slice(0,7),row[13],...row.slice(7,12)].entries()){
+   const cell=tr.insertCell();
+   cell.textContent=value||'—';
+   if(index===4)cell.className=ratingClass(value);
+   if(value)cell.title=value;
+  }
+  return tr;
+ }));
+}
+let inventoryRows=[], shownInventory=[], ageMode='quantity';
+function renderInventoryAge(){
+ const cost=ageMode==='cost';
+ const format=new Intl.NumberFormat('zh-CN',cost?{minimumFractionDigits:2,maximumFractionDigits:2}:{maximumFractionDigits:0});
+ const bands=[
+  ['3个月内库龄','#2364df'],['3–6个月库龄','#e88b33'],['6–9个月库龄','#25876e'],
+  ['9–12个月库龄','#9460cb'],['12个月以上库龄','#cb4c68']
+ ];
+ const totals=bands.map(()=>0);
+ const shops=new Map();
+ for(const row of shownInventory){
+  const group=shops.get(row[0])||[0,0];
+  bands.forEach((_,i)=>{
+   const value=number(row[6+i*2+Number(cost)]);
+   totals[i]+=value;
+   group[i===0?0:1]+=value;
+  });
+  shops.set(row[0],group);
+ }
+ el('age-rows').replaceChildren(...[...shops].sort(([a],[b])=>a.localeCompare(b)).map(([shop,values])=>{
+  const tr=node('tr','');
+  for(const value of [shop,...values.map(value=>format.format(value))])tr.insertCell().textContent=value;
+  return tr;
+ }));
+ const total=totals.reduce((sum,value)=>sum+value,0);
+ const pie=el('age-pie');
+ let position=0;
+ const stops=total>0&&totals.every(value=>value>=0)?bands.map(([,color],i)=>{
+  const start=position;
+  position+=totals[i]/total*100;
+  return color+' '+start+'% '+(i===bands.length-1?100:position)+'%';
+ }):[];
+ pie.style.background=stops.length?'conic-gradient('+stops.join(', ')+')':'#e4eaf2';
+ const legend=bands.map(([label,color],i)=>{
+  const value=totals[i];
+  const share=stops.length?'（'+(value/total*100).toFixed(1)+'%）':'';
+  const entry=node('p',label+' '+format.format(value)+share);
+  entry.style.setProperty('--age-color',color);
+  return entry;
+ });
+ el('age-legend').replaceChildren(...legend);
+ pie.setAttribute('aria-label',shownInventory.length?legend.map(entry=>entry.textContent).join('，'):'暂无库龄数据');
+ el('age-quantity').setAttribute('aria-pressed',String(!cost));
+ el('age-cost').setAttribute('aria-pressed',String(cost));
+}
+function updateInventoryOptions(){
+ const shop=el('inventory-shop').value;
+ const rows=inventoryRows.filter(row=>!shop||row[0]===shop);
+ setSelectOptions('inventory-owner','全部负责人',rows.flatMap(row=>row[18]));
+ setSelectOptions('inventory-state','全部状态',rows.map(row=>row[3]));
+}
+function setInventoryRows(rows){
+ inventoryRows=rows;
+ setSelectOptions('inventory-shop','全部店铺',rows.map(row=>row[0]));
+ updateInventoryOptions();
+ renderInventory();
+}
+function renderInventory(){
+ const shop=el('inventory-shop').value, owner=el('inventory-owner').value;
+ const state=el('inventory-state').value, available=el('inventory-available').value;
+ const noSales=el('inventory-no-sales').value==='yes';
+ const period=d?.inventorySalesPeriod;
+ const status=el('inventory-no-sales-status');
+ status.hidden=!noSales;
+ if(noSales)status.textContent=period?.covered
+  ?'近30天销量区间：'+period.from+' 至 '+period.to+'（截至销量表结束日）。'
+  :'销量统计表覆盖不足 30 天，无法确认无销量。';
+ const rows=inventoryRows.filter(row=>{
+  const quantity=Number(row[4]);
+  return (!shop||row[0]===shop)&&(!owner||row[18].includes(owner))&&(!state||row[3]===state)
+   &&(!available||(row[4]!==''&&Number.isFinite(quantity)&&(available==='yes'?quantity>0:quantity<=0)))
+   &&(!noSales||(period?.covered&&Number(row[19])>0&&!period.sold.has(JSON.stringify([row[0],row[1]]))));
+ });
+ shownInventory=rows;
+ renderInventoryAge();
+ el('inventory-scroll').hidden=!rows.length;
+ el('inventory-count').textContent='已展示 '+rows.length+' 行数据';
+ drawInventoryRows();
+}
+let inventoryOrder=null;
+function drawInventoryRows(){
+ const rows=[...shownInventory];
+ if(inventoryOrder){
+  const {column,direction}=inventoryOrder;
+  const numeric=row=>{
+   const text=row[column].trim().replaceAll(',','');
+   return text&&Number.isFinite(Number(text))?Number(text):null;
+  };
+  rows.sort((a,b)=>{
+   const x=numeric(a),y=numeric(b);
+   return x==null?(y==null?0:1):y==null?-1:(x-y)*direction;
+  });
+ }
+ el('inventory-rows').replaceChildren(...rows.map(row=>{
+  const tr=node('tr','');
+  for(const [index,value] of row.slice(0,18).entries()){
+   const cell=tr.insertCell();
+   const cost=index>=5&&index%2===1;
+   const amount=Number(value.replace(/,/g,''));
+   const label=cost&&value.trim()&&Number.isFinite(amount)?amount.toFixed(2)
+    :index>=4?value.replace(/^(\d+)\.0+$/,'$1'):value;
+   cell.textContent=label||'—';
+   if(label)cell.title=label;
+  }
+  return tr;
+ }));
+}
+const inventorySortButtons=[];
+const inventoryTable=document.querySelector('.inventory-table');
+const inventoryCols=[...inventoryTable.querySelectorAll('col')];
+const inventoryTableWidth=inventoryCols.reduce((total,col,index)=>{
+ const width=parseInt(col.style.width,10)+(index>=4?24:0);
+ col.style.width=width+'px';
+ return total+width;
+},0);
+inventoryTable.style.width=inventoryTableWidth+'px';
+for(const header of inventoryTable.querySelectorAll('th')){
+ const column=header.cellIndex;
+ if(column<4)continue;
+ const label=header.textContent;
+ const controls=node('span','');
+ controls.className='report-sort-arrows';
+ for(const [direction,symbol,description] of [[1,'▲','升序'],[-1,'▼','降序']]){
+  const button=node('button',symbol);
+  button.type='button';
+  button.setAttribute('aria-label',label+' '+description);
+  button.setAttribute('aria-pressed','false');
+  inventorySortButtons.push(button);
+  button.addEventListener('click',()=>{
+   for(const other of inventorySortButtons){
+    other.setAttribute('aria-pressed',String(other===button));
+    other.closest('th').removeAttribute('aria-sort');
+   }
+   inventoryOrder={column,direction};
+   header.setAttribute('aria-sort',direction===1?'ascending':'descending');
+   drawInventoryRows();
+  });
+  controls.append(button);
+ }
+ header.append(controls);
+}
+let monthlyReady=false;
+let seasonalMonth='', seasonalTags=[], seasonalShop='', seasonalOwner='';
+ renderSeasonal();
+const monthlyFilterIds=['monthly-shop','monthly-owner','monthly-available','monthly-cover-limit'];
+let monthlyFilters=['','','',''];
+let appliedMonth='';
+let goalMonth='', goalAutoDays=0, goalMonthDays=0;
+const goalFields=['target','days'];
+const goalCurrency=new Intl.NumberFormat('zh-CN',{style:'currency',currency:'CNY',minimumFractionDigits:2,maximumFractionDigits:2});
+const goalFxKey='walmart-usd-cny-rate';
+let goalFx=null, goalSales=null;
+const goalHint='当前毛利润为估算值，按销售额 × 16% × USD/CNY 汇率计算。竖线表示应完成进度。';
+const goalKey=month=>'walmart-monthly-goal-cny:'+month;
+function renderGoal(){
+ const read=field=>{
+  const input=el('goal-'+field);
+  return input.value!==''&&input.validity.valid?input.valueAsNumber:null;
+ };
+ const target=read('target'),days=read('days')??goalAutoDays;
+ const actual=goalSales!=null&&goalFx?goalSales*0.16*goalFx.rate:null;
+ const progress=target>0&&actual!=null?actual/target:null;
+ const expected=days/goalMonthDays;
+ const width=value=>Math.min(100,Math.max(0,value*100));
+ el('goal-view-month').textContent=goalMonth+' · '+days+'/'+goalMonthDays+' 天';
+ el('goal-view-target').textContent=target==null?'未填写':goalCurrency.format(target);
+ el('goal-view-actual').textContent=actual==null?'—':goalCurrency.format(actual);
+ el('goal-view-progress').textContent=progress==null?'—':percent.format(progress);
+ el('goal-view-expected').textContent=percent.format(expected);
+ el('goal-fill').style.width=width(progress??0)+'%';
+ el('goal-marker').style.left='calc('+width(expected)+'% - 1px)';
+ el('goal-track').setAttribute('aria-label','完成进度 '+el('goal-view-progress').textContent+'，应完成进度 '+percent.format(expected));
+}
+function setGoalMonth(month,days,monthDays){
+ goalAutoDays=days;goalMonthDays=monthDays;
+ el('goal-days').max=monthDays;
+ el('goal-days').placeholder='自动 '+days;
+ if(goalMonth!==month){
+  goalMonth=month;
+  let saved={};
+  el('goal-status').textContent=goalHint;
+  try{saved=JSON.parse(localStorage.getItem(goalKey(month)))||{};}
+  catch{el('goal-status').textContent='无法读取此月份保存的目标。';}
+  for(const field of goalFields)el('goal-'+field).value=saved[field]??'';
+ }
+ renderGoal();
+}
+function monthlyRange(month){
+ const today=chinaDate.format(new Date());
+ const selected=month||today.slice(0,7);
+ const from=selected+'-01';
+ const [year,index]=selected.split('-').map(Number);
+ return [from,selected===today.slice(0,7)?today:new Date(Date.UTC(year,index,0)).toISOString().slice(0,10)];
+}
+
+function savedProductTags(){
+ try{return new Map(JSON.parse(localStorage.getItem(productTagKey))||[]);}
+ catch{return new Map();}
+}
+function seasonalTag(row,tags){
+ const [,id,sku,msku,shop]=row;
+ return tags.get(id||JSON.stringify([shop,msku,sku]))?.tag?.trim();
+}
+function selectedSeasonalTags(){
+ return [...el('seasonal-tags').querySelectorAll('button[aria-pressed=true]')].map(button=>button.value);
+}
+function refreshSeasonalTags(){
+ const tags=savedProductTags(),select=el('seasonal-tags');
+ const selected=new Set(selectedSeasonalTags());
+ const values=[...new Set(monthlySales(el('seasonal-month').value).map(row=>seasonalTag(row,tags)).filter(Boolean))];
+ select.replaceChildren(...values.sort((a,b)=>a.localeCompare(b,'zh-CN')).map(tag=>{
+  const button=node('button',tag);
+  button.type='button';
+  button.value=tag;
+  button.setAttribute('aria-label',tag);
+  button.setAttribute('aria-pressed',String(selected.has(tag)));
+  return button;
+ }));
+}
+function refreshSeasonalOptions(){
+ const tags=savedProductTags();
+ const selectedTags=selectedSeasonalTags();
+ const candidates=monthlySales(el('seasonal-month').value).filter(row=>{
+  const tag=seasonalTag(row,tags);
+  return tag&&(!selectedTags.length||selectedTags.includes(tag));
+ });
+ setSelectOptions('seasonal-shop','全部店铺',candidates.map(row=>row[4]));
+ const shop=el('seasonal-shop').value;
+ const names=candidates.flatMap(([, ,sku,msku,store])=>
+  !shop||shop===store?owners.get(JSON.stringify([store,msku,sku]))||[]:[]
+ );
+ setSelectOptions('seasonal-owner','全部负责人',names);
+}
+function renderSeasonal(){
+ const current=chinaDate.format(new Date()).slice(0,7);
+ const select=el('seasonal-month'),draft=select.value;
+ const months=[...new Set([current,...(monthlyReady?d.sales.map(row=>row[0].slice(0,7)).filter(month=>month<=current):[])])].sort().reverse();
+ select.replaceChildren(...months.map(month=>new Option(month,month)));
+ select.value=months.includes(draft)?draft:current;
+ if(seasonalMonth&&!months.includes(seasonalMonth)){seasonalMonth='';seasonalTags=[];}
+ refreshSeasonalTags();
+ refreshSeasonalOptions();
+ const [from,to]=monthlyRange(seasonalMonth);
+ const savedTags=savedProductTags();
+ const grouped=new Map();
+ for(const [,id,sku,msku,shop,name,units,,cents] of monthlySales(seasonalMonth)){
+  const tag=seasonalTag([null,id,sku,msku,shop],savedTags);
+  if(!tag||(seasonalTags.length&&!seasonalTags.includes(tag)))continue;
+  if(seasonalShop&&shop!==seasonalShop)continue;
+  if(seasonalOwner&&!(owners.get(JSON.stringify([shop,msku,sku]))||[]).includes(seasonalOwner))continue;
+  const key=JSON.stringify([shop,msku]);
+  if(!grouped.has(key))grouped.set(key,{shop,msku,names:new Set(),tags:new Set(),ids:new Set(),listings:new Set(),units:0,cents:0});
+  const group=grouped.get(key);
+  if(name)group.names.add(name);
+  group.tags.add(tag);
+  if(id)group.ids.add(id);
+  group.listings.add(JSON.stringify([shop,msku,sku]));
+  group.units+=units;
+  group.cents+=cents;
+ }
+ const rows=[...grouped.values()].sort((a,b)=>a.shop.localeCompare(b.shop)||a.msku.localeCompare(b.msku))
+  .map(g=>{
+   const matched=[...g.listings].filter(key=>own.has(key));
+   const stock=matched.length?matched.reduce((total,key)=>total+own.get(key),0).toLocaleString('zh-CN'):'—';
+   const pairs=[...new Set([...g.ids].flatMap(id=>(d.online.get(id)||[]).map(pair=>JSON.stringify(pair))))].map(pair=>JSON.parse(pair));
+   const incoming=[...g.listings].filter(key=>transit.has(key));
+   const inTransit=incoming.length?incoming.reduce((sum,key)=>sum+transit.get(key),0).toLocaleString('zh-CN'):'—';
+   return [g.shop,[...g.names].join('、')||'—',g.msku,[...g.tags].join('、'),pairs.map(pair=>pair[0]||'—'),pairs.map(pair=>pair[1]||'—').join(' / ')||'—',g.units.toLocaleString('zh-CN'),stock,inTransit,money.format(g.cents/100)];
+  });
+ el('seasonal-status').textContent=from+' 至 '+to+' · '+(rows.length?'已展示 '+rows.length+' 行数据':'没有符合条件的已标记商品销量记录');
+ el('seasonal-text').value=rows.map(values=>values[2]+'出单（'+values[6]+'）wfs库存（'+values[7]+'）').join('\n');
+ el('seasonal-rows').replaceChildren(...rows.map(values=>{
+  const tr=node('tr','');
+  for(const [index,value] of values.entries()){
+   const cell=tr.insertCell();
+   if(index===4&&value.length){
+    value.forEach((score,i)=>{
+     if(i)cell.append(' / ');
+     const span=node('span',score);
+     span.className=ratingClass(score);
+     cell.append(span);
+    });
+   }else cell.textContent=index===4?'—':value;
+   cell.title=cell.textContent;
+  }
+  return tr;
+ }));
+}
+function monthlySales(month){
+ const [from,to]=monthlyRange(month);
+ return monthlyReady?d.sales.filter(row=>row[0]>=from&&row[0]<=to&&row[3]):[];
+}
+function updateMonthlyOwners(){
+ const shop=el('monthly-shop').value;
+ const names=monthlySales(el('monthly-month').value).flatMap(([, ,sku,msku,store])=>
+  !shop||shop===store?owners.get(JSON.stringify([store,msku,sku]))||[]:[]
+ );
+ setSelectOptions('monthly-owner','全部负责人',names);
+}
+function refreshMonthlyOptions(){
+ const sales=monthlySales(el('monthly-month').value);
+ setSelectOptions('monthly-shop','全部店铺',sales.map(row=>row[4]));
+ updateMonthlyOwners();
+}
+function renderMonthly(){
+ const current=chinaDate.format(new Date()).slice(0,7);
+ const select=el('monthly-month'), draft=select.value;
+ const months=[...new Set([current,...(monthlyReady?d.sales.map(row=>row[0].slice(0,7)).filter(month=>month<=current):[])])].sort().reverse();
+ select.replaceChildren(...months.map(month=>new Option(month,month)));
+ select.value=months.includes(draft)?draft:current;
+ if(appliedMonth&&!months.includes(appliedMonth))appliedMonth='';
+ const [from,today]=monthlyRange(appliedMonth);
+ el('monthly-period').textContent=from+' 至 '+today+' · 北京时间';
+ const groups=new Map();
+ const sales=monthlySales(appliedMonth);
+ refreshMonthlyOptions();
+ const [selectedShop,selectedOwner,available,coverLimit]=monthlyFilters;
+ const report=monthlyReady?d.performance.find(r=>r.from===from&&r.to===today):null;
+ const dailyReport=report||(monthlyReady
+  ?d.performance.find(r=>r.to===today)||[...d.performance].sort((a,b)=>b.to.localeCompare(a.to)||b.from.localeCompare(a.from))[0]
+  :null);
+ el('monthly-average-heading').title=dailyReport?'来源：Walmart 产品表现表 '+dailyReport.from+' 至 '+dailyReport.to:'请导入 Walmart 产品表现表';
+ for(const [,id,sku,msku,shop,,units,orders,cents] of sales){
+  const listing=JSON.stringify([shop,msku,sku]);
+  if((selectedShop&&shop!==selectedShop)||(selectedOwner&&!(owners.get(listing)||[]).includes(selectedOwner)))continue;
+  const key=JSON.stringify([shop,msku]);
+  if(!groups.has(key))groups.set(key,{shop,msku,units:0,orders:0,cents:0,listings:new Set(),ids:new Set()});
+  const g=groups.get(key);
+  g.units+=units;g.orders+=orders;g.cents+=cents;g.listings.add(listing);if(id)g.ids.add(id);
+ }
+ const days=Number(today.slice(-2));
+ const [goalYear,goalIndex]=from.slice(0,7).split('-').map(Number);
+ const latestSale=sales.reduce((latest,row)=>row[0]>latest?row[0]:latest,'');
+ setGoalMonth(from.slice(0,7),latestSale?Number(latestSale.slice(-2)):days,new Date(Date.UTC(goalYear,goalIndex,0)).getUTCDate());
+ const ratio=(a,b)=>a!=null&&b>0?percent.format(a/b):'—';
+ const rows=[...groups.values()].filter(g=>{
+  const keys=[...g.listings];
+  const matched=keys.filter(key=>own.has(key));
+  g.stock=matched.reduce((sum,key)=>sum+own.get(key),0);
+  g.stockMatched=matched.length;
+  g.cover=g.units>0&&matched.length===keys.length?Math.round(g.stock*days/g.units):null;
+  const availableMatch=!available||(available==='yes'?g.stock>0:matched.length===keys.length&&g.stock<=0);
+  return availableMatch&&(coverLimit===''||(g.cover!=null&&g.cover<Number(coverLimit)));
+ }).sort((a,b)=>b.units-a.units||a.shop.localeCompare(b.shop)||a.msku.localeCompare(b.msku));
+ el('monthly-scroll').hidden=!rows.length;
+ const observed=monthlyReady?d.sales.map(row=>row[0]).filter(date=>date>=from&&date<=today).sort():[];
+ el('monthly-status').textContent=!monthlyReady?'请先在「报表导入」导入报表。':!sales.length?'已导入的销量统计表中没有所选月份的销售记录。':!rows.length?'当前筛选条件下没有符合的记录。'
+  :'已有销售记录日期：'+observed[0]+' 至 '+observed.at(-1)+'。WFS可售取库存快照。'
+   +(report?'广告指标来自同区间产品表现表。':'未导入同区间产品表现表，广告指标显示「—」。');
+ const totals={cents:0,units:0,adsCents:0,adSalesCents:0,matchedSalesCents:0,acosSpendCents:0,adRows:0,acosRows:0};
+ el('monthly-rows').replaceChildren(...rows.map(g=>{
+  const keys=[...g.listings];
+  const incoming=keys.filter(key=>transit.has(key));
+  const inTransit=incoming.length?incoming.reduce((sum,key)=>sum+transit.get(key),0).toLocaleString('zh-CN'):'—';
+  const averages=keys.map(key=>dailyReport?.items.get(key)?.average).filter(value=>value!=null);
+  const average=averages.length?daily.format(averages.reduce((total,value)=>total+value,0)):'—';
+  const ads=keys.map(key=>report?.items.get(key));
+  const sum=field=>ads.every(row=>row?.[field]!=null)?ads.reduce((total,row)=>total+row[field],0):null;
+  const spend=sum('spend'), adSales=sum('sales');
+  if(spend!=null&&adSales!=null){totals.adSalesCents+=Math.round(adSales*100);totals.acosSpendCents+=Math.round(spend*100);totals.acosRows++;}
+  totals.cents+=g.cents;
+  totals.units+=g.units;
+  if(spend!=null){totals.adsCents+=Math.round(spend*100);totals.matchedSalesCents+=g.cents;totals.adRows++;}
+  const tr=node('tr','');
+  const pairs=[...new Set([...g.ids].flatMap(id=>(d.online.get(id)||[]).map(pair=>JSON.stringify(pair))))].map(pair=>JSON.parse(pair));
+  for(const value of [g.shop,g.msku,pairs.map(pair=>pair[0]||'—').join(' / ')||'—',pairs.map(pair=>pair[1]||'—').join(' / ')||'—',g.units,average,g.stockMatched?g.stock:'—',inTransit,
+   g.cover==null?'—':g.cover.toLocaleString('zh-CN'),money.format(g.cents/100),
+   spend==null?'—':money.format(spend),ratio(spend,adSales),ratio(sum('orders'),g.orders)
+  ]){
+   const cell=tr.insertCell();cell.textContent=value;cell.title=String(value);
+  }
+  const rating=tr.cells[2];
+  rating.className='monthly-rating';
+  if(pairs.length)rating.replaceChildren(...pairs.flatMap(([score],index)=>{
+   const label=node('span',score||'—');
+   label.className=ratingClass(score);
+   return index?[' / ',label]:[label];
+  }));
+  return tr;
+ }));
+ goalSales=rows.length?totals.cents/100:null;
+ renderGoal();
+ el('monthly-total-sales').textContent=monthlyReady?money.format(totals.cents/100):'—';
+ el('monthly-total-units').textContent=monthlyReady?totals.units.toLocaleString('zh-CN'):'—';
+ el('monthly-total-ads').textContent=totals.adRows?money.format(totals.adsCents/100):'—';
+ el('monthly-acos').textContent=ratio(totals.acosSpendCents,totals.adSalesCents);
+ el('monthly-tacos').textContent=ratio(totals.adsCents,totals.matchedSalesCents);
+ const coverage=count=>count>0&&count<rows.length?'按已匹配 '+count+' / '+rows.length+' 行计算':'';
+ el('monthly-acos-note').textContent=coverage(totals.acosRows);
+ el('monthly-tacos-note').textContent=coverage(totals.adRows);
+ el('monthly-ads-note').textContent=totals.adRows&&totals.adRows<rows.length
+  ?'已匹配 '+totals.adRows+' / '+rows.length+' 行'
+  :rows.length&&!totals.adRows?'暂无匹配的广告数据':'';
+}
+function configure(){
+ setInventoryRows(d.inventory);
+ setPricingRows(d.pricing);
+ const dates=[...new Set(d.sales.map(row=>row[0]))].sort();
+ const first=dates[0],last=dates.at(-1);
+ const end=shiftDay(last,(7-new Date(last+'T00:00:00Z').getUTCDay())%7);
+ periods=[];
+ for(let day=end;day>=first;day=shiftDay(day,-7)){
+  const start=shiftDay(day,-6);
+  if(dates.some(date=>date>=start&&date<=day))periods.push([start<first?first:start,day>last?last:day]);
+ }
+
+ el('week').replaceChildren(...periods.map(([a,b],i)=>new Option(a+' 至 '+b,i)));
+ el('shop').replaceChildren(new Option('全部店铺',''),...[...new Set(d.sales.map(r=>r[4]))].sort().map(shop=>new Option(shop,shop)));
+ own=new Map(d.own.map(([shop,msku,sku,count])=>[JSON.stringify([shop,msku,sku]),count]));
+ transit=new Map(d.transit);
+ owners=new Map(d.owners.map(([shop,msku,sku,names])=>[JSON.stringify([shop,msku,sku]),names]));
+ el('date-range').textContent='销量明细 '+first+' 至 '+last+' · 库存取自 WFS 库存表';
+ monthlyReady=true;
+ renderSeasonal();
+ renderMonthly();
+ el('query').value='';
+ updateOwnerOptions();
+ render();
+}
+function updateOwnerOptions(){
+ const [from,to]=periods[Number(el('week').value)];
+ const shop=el('shop').value;
+ const current=el('owner').value;
+ const names=new Set();
+ let missing=false;
+ for(const [day,,sku,msku,store] of d.sales){
+  if(day<from||day>to||(shop&&shop!==store))continue;
+  const assigned=owners.get(JSON.stringify([store,msku,sku]))||[];
+  if(!assigned.length)missing=true;
+  for(const name of assigned)names.add(name);
+ }
+ const options=[new Option('全部负责人',''),...[...names].sort((a,b)=>a.localeCompare(b,'zh-CN')).map(name=>new Option(name,'name:'+name))];
+ if(missing&&d.hasLocal)options.push(new Option('未匹配负责人','missing'));
+ el('owner').replaceChildren(...options);
+ el('owner').value=options.some(option=>option.value===current)?current:'';
+}
+function ratingClass(value){
+ const score=Number(value);
+ return value&&Number.isFinite(score)&&score>=0&&score<=5
+  ?score<3?'rating-low':score<4?'rating-mid':'rating-high'
+  :'';
+}
+function node(tag,value){return Object.assign(document.createElement(tag),{textContent:value});}
+function render(){
+ const [from,to]=periods[Number(el('week').value)];
+ const shop=el('shop').value, owner=el('owner').value, query=el('query').value.trim().toLowerCase();
+ const currentPerformance=d.performance.find(report=>report.from===from&&report.to===to)?.items;
+ const previousPerformance=d.performance.find(report=>report.from===priorPeriodStart(from)&&report.to===shiftDay(priorPeriodStart(from),6))?.items;
+ const dailyReport=d.performance.find(report=>report.from===from&&report.to===to)
+  ||[...d.performance].sort((a,b)=>b.to.localeCompare(a.to)||b.from.localeCompare(a.from))[0];
+ el('average-heading').title=dailyReport?'来源：Walmart 产品表现表 '+dailyReport.from+' 至 '+dailyReport.to:'请导入 Walmart 产品表现表';
+ const dailyPerformance=dailyReport?.items;
+ const priorFrom=priorPeriodStart(from),priorTo=shiftDay(priorFrom,6);
+ el('current-units').title=from+' 至 '+to;
+ el('previous-units').title=priorFrom+' 至 '+priorTo;
+ const priorCovered=d.sales.some(row=>row[0]<=priorFrom);
+ const prior=new Map();
+ const groups=new Map();
+ let units=0,total=0;
+ for(const [day,id,sku,msku,store,name,quantity,orders,cents] of d.sales){
+   if(shop&&shop!==store) continue;
+
+   const listing=JSON.stringify([store,msku,sku]);
+   const names=owners.get(listing)||[];
+   if(owner&&(owner==='missing'?names.length>0:!names.includes(owner.slice(5)))) continue;
+   const key=id||JSON.stringify([store,msku,sku]);
+   if(day>=priorFrom&&day<=priorTo){prior.set(key,(prior.get(key)??0)+quantity);continue;}
+   if(day<from||day>to)continue;
+   if(!groups.has(key)) groups.set(key,{id,name,skus:new Set(),mskus:new Map(),listings:new Set(),key,units:0,money:0,orders:0});
+   const g=groups.get(key);
+   if(sku)g.skus.add(sku);
+   if(!g.mskus.has(sku))g.mskus.set(sku,new Set());
+   if(msku)g.mskus.get(sku).add(msku);
+   g.listings.add(listing);
+   g.orders+=orders;g.units+=quantity;g.money+=cents;units+=quantity;total+=cents;
+ }
+ const listings=new Set([...groups.values()].flatMap(g=>[...g.listings]));
+ const wfsKeys=[...listings].filter(key=>own.has(key));
+ const wfs=wfsKeys.reduce((sum,key)=>sum+own.get(key),0);
+ const cards=[['美国站销量',units],['销售额（USD）',money.format(total/100)],['有 Item ID 的商品',[...groups.values()].filter(g=>g.id).length],['WFS 可用库存',wfsKeys.length?wfs.toLocaleString('zh-CN'):'—']];
+
+ el('cards').replaceChildren(...cards.map(([label,value])=>{
+  const card=node('div','');card.className='card';
+  const metric=node('div',value);metric.className='value';card.append(node('div',label),metric);return card;
+ }));
+ const sort=el('sort').value;
+ const ranked=[...groups.values()].sort((a,b)=>b[sort]-a[sort]||b.units-a.units||String(a.id).localeCompare(String(b.id)));
+ const rows=[];
+ ranked.forEach((g,i)=>{
+  const skus=[...g.skus].sort();
+  const mskus=[...new Set([...g.mskus.values()].flatMap(values=>[...values]))].sort();
+  if(query&&![g.name,g.id,...skus,...mskus].some(v=>v.toLowerCase().includes(query))) return;
+  const metrics=d.online.get(g.id)||[];
+  const [rating,reviews]=[0,1].map(i=>metrics.length?metrics.map(pair=>pair[i]||'—').join(' / '):'—');
+  const lastUnits=priorCovered?(prior.get(g.key)??0):null;
+  const tr=node('tr','');
+  for(const value of [i+1,g.name,g.id||'缺失',skus.join('、')||'SKU 缺失',mskus.join('、')||'MSKU 缺失',rating,reviews,g.units,lastUnits??'—',money.format(g.money/100)]) tr.insertCell().textContent=value;
+  const tagInput=document.createElement('input');
+  tagInput.type='text';tagInput.className='product-tag-input';
+  tagInput.setAttribute('aria-label','产品标签 '+(g.id||mskus.join('、')));
+  tagInput.value=productTags.get(g.key)?.tag||'';
+  tagInput.addEventListener('input',()=>{
+   if(tagInput.value.trim())productTags.set(g.key,{id:g.id,msku:mskus.join('、'),tag:tagInput.value});
+   else productTags.delete(g.key);
+   el('product-tag-status').textContent='标签已修改，点击「保存标签」保存。';
+  });
+  tr.insertCell(5).append(tagInput);
+  if(lastUnits!=null&&g.units!==lastUnits){
+   const increased=g.units>lastUnits;
+   const salesCell=tr.cells[8];
+   const trend=node('span','');
+   trend.className=increased?'sales-trend-up':'sales-trend-down';
+   trend.setAttribute('aria-hidden','true');
+   salesCell.title=(increased?'较上周增加 ':'较上周减少 ')+Math.abs(g.units-lastUnits)+' 件';
+   salesCell.append(trend);
+  }
+  const ratingCell=tr.cells[6];
+  if(metrics.length){
+   ratingCell.replaceChildren(...metrics.flatMap(([value],index)=>{
+    const label=node('span',value||'—');
+    label.className=ratingClass(value);
+    return index?[' / ',label]:[label];
+   }));
+  }
+  tr.cells[1].title=g.name;
+  for(const index of [2,3,4])tr.cells[index].title=tr.cells[index].textContent;
+  const listings=[...g.listings], matched=listings.filter(k=>own.has(k));
+  tr.insertCell().textContent=matched.length?matched.reduce((n,k)=>n+own.get(k),0)+(matched.length<listings.length?'（部分匹配）':''):'未匹配';
+  const localKeys=new Set(listings.map(key=>{
+   const [shop,,sku]=JSON.parse(key);
+   return JSON.stringify([shop,sku]);
+  }));
+  const inventory=[...localKeys].filter(key=>Object.hasOwn(d.stock,key)).map(key=>d.stock[key]);
+  tr.insertCell().textContent=matched.length?matched.reduce((total,key)=>total+transit.get(key),0).toLocaleString('zh-CN'):'未匹配';
+  tr.insertCell().textContent=inventory.reduce((total,entry)=>total+entry,0).toLocaleString('zh-CN');
+  const rowsFor=report=>report?listings.map(key=>report.get(key)):null;
+  const sum=(records,field)=>records?.every(record=>record?.[field]!=null)?records.reduce((total,record)=>total+record[field],0):null;
+  const current=rowsFor(currentPerformance), previous=rowsFor(previousPerformance);
+  const averages=listings.map(key=>dailyPerformance?.get(key)?.average).filter(value=>value!=null);
+  const average=averages.length?averages.reduce((total,value)=>total+value,0):null;
+  const spend=sum(current,'spend'), adSales=sum(current,'sales'), adOrders=sum(current,'orders');
+  const ratio=(part,total)=>part!=null&&total>0?percent.format(part/total):'—';
+  const currency=value=>value==null?'—':money.format(value);
+  const cover=matched.length===listings.length&&average>0?Math.round(matched.reduce((sum,key)=>sum+own.get(key),0)/average).toLocaleString('zh-CN'):'—';
+
+  const change=priorCovered&&lastUnits>0?percent.format((g.units-lastUnits)/lastUnits):'—';
+  for(const value of [average==null?'—':daily.format(average),cover,currency(spend),ratio(spend,g.money/100),change,ratio(spend,adSales),ratio(sum(previous,'spend'),sum(previous,'sales')),ratio(adOrders,sum(current,'clicks')),currency(adSales),ratio(adOrders,g.orders)])tr.insertCell().textContent=value;
+  if(averages.length&&averages.length<listings.length)tr.cells[14].title='部分商品明细匹配到 30天日均';
+  for(const cell of tr.cells)if(!cell.title)cell.title=cell.textContent;
+  rows.push(tr);
+ });
+ el('count').textContent='显示 '+rows.length+' / '+ranked.length+' 条。排名及汇总按所选销售周期、店铺和产品负责人计算。';
+ if(reportOrder){
+  const {column,direction}=reportOrder;
+  const numberAt=row=>{
+   const value=row.cells[column].textContent.trim().match(/^\$?(-?[\d,]+(?:\.\d+)?)/)?.[1];
+   return value==null?null:Number(value.replaceAll(',',''));
+  };
+  const values=new Map(rows.map(row=>[row,numberAt(row)]));
+  rows.sort((a,b)=>{
+   const x=values.get(a),y=values.get(b);
+   return x==null?(y==null?0:1):y==null?-1:(x-y)*direction;
+  });
+  rows.forEach((row,index)=>{row.cells[0].textContent=index+1;row.cells[0].title=String(index+1);});
+ }
+ el('rows').replaceChildren(...rows);
+}
+for(const id of ['week','shop']) el(id).addEventListener('input',()=>{
+ updateOwnerOptions();
+ render();
+});
+let reportOrder=null;
+const reportSortButtons=[];
+for(const header of document.querySelectorAll('.report-table th')){
+ const column=header.cellIndex;
+ if(header.id!=='report-wfs-stock'&&(column<6||column>16))continue;
+ const label=header.textContent;
+ header.classList.add('report-sortable');
+ const controls=node('span','');
+ controls.className='report-sort-arrows';
+ for(const [direction,symbol,description] of [[1,'▲','升序'],[-1,'▼','降序']]){
+  const button=node('button',symbol);
+  button.type='button';
+  button.setAttribute('aria-label',label+' '+description);
+  button.setAttribute('aria-pressed','false');
+  reportSortButtons.push(button);
+  button.addEventListener('click',()=>{
+   clearReportSort();
+   reportOrder={column,direction};
+   header.setAttribute('aria-sort',direction===1?'ascending':'descending');
+   button.setAttribute('aria-pressed','true');
+   render();
+  });
+  controls.append(button);
+ }
+ header.append(controls);
+}
+function clearReportSort(){
+ reportOrder=null;
+ for(const button of reportSortButtons){
+  button.setAttribute('aria-pressed','false');
+  button.closest('th').removeAttribute('aria-sort');
+ }
+}
+el('sort').addEventListener('input',()=>{clearReportSort();render();});
+for(const id of ['owner','query'])el(id).addEventListener('input',render);
+const uploadForm = document.getElementById('uploads');
+const uploadStatus = document.getElementById('upload-status');
+async function sheets(file){
+ if(!/\.xlsx$/i.test(file.name)) throw Error('请选择 .xlsx 文件');
+ const bytes=new Uint8Array(await file.arrayBuffer()), view=new DataView(bytes.buffer);
+ const u16=i=>view.getUint16(i,true),u32=i=>view.getUint32(i,true);
+ let end=bytes.length-22;
+ while(end>=Math.max(0,bytes.length-65557)&&u32(end)!==0x06054b50)end--;
+ if(end<0||u32(end)!==0x06054b50)throw Error('无法读取 Excel 文件');
+ const files=new Map(), decoder=new TextDecoder();
+ for(let i=0,p=u32(end+16);i<u16(end+10);i++){
+  if(u32(p)!==0x02014b50)throw Error('Excel 文件目录损坏');
+  const size=u16(p+28), name=decoder.decode(bytes.subarray(p+46,p+46+size));
+  files.set(name,[u32(p+42),u32(p+20),u16(p+10)]);
+  p+=46+size+u16(p+30)+u16(p+32);
+ }
+ async function xml(name){
+  const [offset,length,method]=files.get(name);
+  const start=offset+30+u16(offset+26)+u16(offset+28);
+  const payload=bytes.subarray(start,start+length);
+  if(method!==0&&method!==8)throw Error('Excel 压缩格式不受支持');
+  const result=method===0?payload:await new Response(new Blob([payload]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+  const doc=new DOMParser().parseFromString(decoder.decode(result),'application/xml');
+  if(doc.querySelector('parsererror'))throw Error('Excel 工作表损坏');
+  return doc;
+ }
+ const shared=files.has('xl/sharedStrings.xml')?[...(await xml('xl/sharedStrings.xml')).getElementsByTagName('si')].map(cell=>[...cell.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
+ return async function find(required,optional=[]){
+  for(const name of files.keys()){
+   if(!/^xl\/worksheets\/[^/]+\.xml$/.test(name))continue;
+   const doc=await xml(name);
+   const rows=[...doc.getElementsByTagName('row')].map(row=>{
+    const values=[];
+    for(const c of row.getElementsByTagName('c')){
+     const ref=c.getAttribute('r'), type=c.getAttribute('t');
+     if(!ref)continue;
+     const i=[...ref.replace(/\d/g,'')].reduce((n,v)=>n*26+v.charCodeAt(0)-64,0)-1;
+     const v=c.getElementsByTagName('v')[0]?.textContent??'';
+     values[i]=(type==='s'?shared[Number(v)]??'':type==='inlineStr'?[...c.getElementsByTagName('t')].map(t=>t.textContent).join(''):v).trim();
+    }
+    return values;
+   });
+   const index=rows.findIndex(row=>required.every(aliases=>aliases.some(a=>row.includes(a))));
+   if(index<0)continue;
+   const columns=[...required,...optional].map(aliases=>rows[index].findIndex(name=>aliases.includes(name)));
+   return rows.slice(index+1).filter(row=>row.some(Boolean)).map(row=>columns.map(i=>row[i]??''));
+  }
+  throw Error('找不到所需列（'+required.map(a=>a[0]).join('、')+'）');
+ };
+}
+const ids=['Item ID','商品ID','Walmart Item ID'];
+const number=(v,required=false)=>{
+ if(!v&&!required)return 0;
+ const clean=v.replace(/[$,]/g,'').trim();
+ if(!clean||!Number.isFinite(Number(clean)))throw Error('无法识别数字：'+v);
+ return Number(clean);
+};
+function dateValue(v){
+ const iso=/^\d{4}[-/]\d{1,2}[-/]\d{1,2}(?:$|[ T])/.test(v)
+  ?new Date(v.split(/[ T]/)[0].replaceAll('/','-')+'T00:00:00Z')
+  :/^\d{5}(?:\.\d+)?$/.test(v)?new Date(Date.UTC(1899,11,30)+Math.floor(Number(v))*86400000):null;
+ if(iso&&!Number.isNaN(+iso))return iso.toISOString().slice(0,10);
+ const parts=v.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+ if(parts&&(parts[2].length<2||parts[3].length<2))return dateValue(parts[1]+'-'+parts[2].padStart(2,'0')+'-'+parts[3].padStart(2,'0'));
+ throw Error('无法识别销售日期：'+v);
+}
+async function readUpload(file,columns,optional){
+ try{return await (await sheets(file))(columns,optional);}
+ catch(error){throw Error(file.name+'：'+error.message);}
+}
+const fileIds=['sales-file','stock-file','local-file','online-file','performance-file'];
+const selectedFiles={};
+let importAttempt=0;
+let saveEnabled=false;
+let database;
+function accessSaved(mode,action){
+ database??=new Promise((resolve,reject)=>{
+  const request=indexedDB.open('walmart-weekly-reports',1);
+  request.onupgradeneeded=()=>request.result.createObjectStore('files');
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error);
+ });
+ return database.then(db=>new Promise((resolve,reject)=>{
+  const tx=db.transaction('files',mode);
+  const request=action(tx.objectStore('files'));
+  tx.oncomplete=()=>resolve(request?.result);
+  tx.onabort=()=>reject(tx.error||new Error('本地保存操作未完成'));
+ }));
+}
+function showFile(id){
+ const chip=el(id+'-chip'),file=selectedFiles[id];
+ chip.hidden=!file;
+ chip.querySelector('span').textContent=Array.isArray(file)?file.map(entry=>entry.name).join('、'):file?.name||'';
+ chip.querySelector('button').setAttribute('aria-label','移除 '+(file?.name||'报表'));
+}
+
+async function updateReport(){
+ const attempt=++importAttempt;
+ const button=el('refresh');
+ const [salesFile,stockFile,localFile,onlineFile]=fileIds.map(id=>selectedFiles[id]);
+ saveEnabled=false;
+ el('save-data').disabled=true;
+ monthlyReady=false;
+ renderMonthly();
+ el('analysis').hidden=true;
+ setInventoryRows([]);
+ setPricingRows([]);
+ el('period-control').hidden=true;
+ el('date-range').hidden=true;
+ if(!salesFile||!stockFile||!localFile||!onlineFile){
+  button.disabled=false;
+  uploadStatus.textContent=!salesFile?'请选择销量统计表（.xlsx）。':!stockFile?'请选择 WFS 库存表（.xlsx）。':!localFile?'请选择全仓明细（.xlsx）。':'请选择 Walmart 在线列表（.xlsx）。';
+  return;
+ }
+ button.disabled=true;uploadStatus.textContent='正在读取表格…';
+ try{
+  const [salesRows,stockRows,localRows,onlineRows]=await Promise.all([
+   readUpload(salesFile,[['时间','日期'],ids,['SKU'],['MSKU'],['店铺'],['品名','商品名称'],['销量'],['销售额'],['订单量']]),
+   readUpload(stockFile,[['SKU'],['MSKU'],['仓库'],['WFS可售(数量)','WFS可售（数量）'],['标发在途(数量)','标发在途（数量）']],[["品名","标题"],["商品状态","状态"],["WFS可售(成本)","WFS可售（成本）"],["3个月内库龄(数量)","3个月内库龄（数量）"],["3个月内库龄(成本)","3个月内库龄（成本）"],["3-6个月库龄(数量)","3-6个月库龄（数量）"],["3-6个月库龄(成本)","3-6个月库龄（成本）"],["6-9个月库龄(数量)","6-9个月库龄（数量）"],["6-9个月库龄(成本)","6-9个月库龄（成本）"],["9-12个月库龄(数量)","9-12个月库龄（数量）"],["9-12个月库龄(成本)","9-12个月库龄（成本）"],["12个月以上库龄(数量)","12个月以上库龄（数量）"],["12个月以上库龄(成本)","12个月以上库龄（成本）"],["总库存(数量)","总库存（数量）"],["总库存(成本)","总库存（成本）"],["在库(数量)","在库（数量）"]]),
+   readUpload(localFile,[['SKU'],['MSKU'],['店铺'],['仓库'],['可用量'],['Listing负责人','Listing 负责人','产品负责人']]),
+   readUpload(onlineFile,[ids,['评分'],['评论数']],[['店铺'],['MSKU'],['标题'],['状态'],['价格'],['促销价'],['促销类型'],['划线价'],['促销开始时间'],['促销结束时间'],['促销时间'],['SKU'],['负责人','产品负责人']])
+  ]);
+  if(attempt!==importAttempt)return;
+  const sales=salesRows.filter(r=>r[0]&&r[4]).map(([date,id,sku,msku,shop,name,units,amount,orders])=>[dateValue(date),id,sku,msku,shop,name,number(units,true),number(orders),Math.round(number(amount,true)*100)]);
+  if(!sales.length||!stockRows.some(r=>r[0]&&r[1]&&r[2]))throw Error('必传表格中没有可用明细');
+  const stock=Object.create(null), ownerMap=new Map(), wfs=new Map();
+  const incoming=new Map();
+  for(const [sku,msku,warehouse,count,inTransit] of stockRows){
+   const shop=warehouse.replace(/美国仓$/,'');
+   if(!sku||!msku||!shop)continue;
+   const key=JSON.stringify([shop,msku,sku]);
+   wfs.set(key,(wfs.get(key)??0)+number(count));
+   incoming.set(key,(incoming.get(key)??0)+number(inTransit));
+  }
+  for(const [sku,msku,shop,warehouse,count,owner] of localRows){
+   if(!sku||!warehouse)continue;
+   const available=number(count);
+   if(shop&&/^清溪仓/.test(warehouse)){
+    const localKey=JSON.stringify([shop,sku]);
+    stock[localKey]=(stock[localKey]??0)+available;
+   }
+   if(!shop||!msku)continue;
+   const key=JSON.stringify([shop,msku,sku]);
+   if(owner){
+    if(!ownerMap.has(key))ownerMap.set(key,new Set());
+    ownerMap.get(key).add(owner);
+   }
+  }
+  const owners=[...ownerMap].map(([k,v])=>[...JSON.parse(k),[...v]]);
+  const own=[...wfs].map(([k,v])=>[...JSON.parse(k),v]);
+  const online=new Map();
+  for(const [id,rating,rawReviews] of onlineRows){
+   const reviews=rawReviews.replace(/^(\d+)\.0+$/,'$1');
+   if(!id||(!rating&&!reviews))continue;
+   if(!online.has(id))online.set(id,[]);
+   const pairs=online.get(id);
+   if(!pairs.some(pair=>pair[0]===rating&&pair[1]===reviews))pairs.push([rating,reviews]);
+  }
+  const performance=[], performanceErrors=[];
+  for(const file of selectedFiles['performance-file']||[]){
+   try{
+    const dates=file.name.match(/(\d{4}-\d{2}-\d{2})\s*[~～至]\s*(\d{4}-\d{2}-\d{2})/);
+    if(!dates||dateValue(dates[1])!==dates[1]||dateValue(dates[2])!==dates[2]||dates[1]>dates[2])throw Error('文件名须包含有效日期范围（如 2026-11-23~2026-11-29）');
+    const [,from,to]=dates;
+    if(performance.some(report=>report.from===from&&report.to===to))throw Error('日期区间重复');
+    const rows=await readUpload(file,[['店铺'],['MSKU'],['SKU'],['30天日均'],['广告花费'],['广告订单量'],['广告销售额'],['点击量']]);
+    const items=new Map();
+    const optional=value=>value===''||value==='-'||value==='—'?null:number(value);
+    for(const [shop,msku,sku,average,spend,orders,sales,clicks] of rows){
+     if(!shop||!msku||!sku)continue;
+     const key=JSON.stringify([shop,msku,sku]);
+     if(items.has(key))throw Error('同一店铺、MSKU、SKU 有重复数据');
+     items.set(key,{average:optional(average),spend:optional(spend),orders:optional(orders),sales:optional(sales),clicks:optional(clicks)});
+    }
+    if(!items.size)throw Error('没有可关联的产品表现明细');
+    performance.push({from,to,items});
+   }catch(error){performanceErrors.push(file.name+'：'+error.message);}
+  }
+  if(attempt!==importAttempt)return;
+  const pricing=onlineRows.map(([,rating,reviews,shop,msku,title,status,price,promoPrice,type,strike,start,end,range,sku,listingOwner])=>{
+   const [rangeStart,rangeEnd]=range.split(/\s+[-–—]\s+/);
+   const assigned=ownerMap.get(JSON.stringify([shop,msku,sku]));
+   const names=assigned?.size?[...assigned]:listingOwner?[listingOwner]:[];
+   return [shop,msku,title,status,rating,reviews.replace(/\.0+$/,''),price,promoPrice,type,strike,start||rangeStart,end||rangeEnd,names,wfs.get(JSON.stringify([shop,msku,sku]))?.toLocaleString('zh-CN')??'—'];
+  }).filter(row=>row[1]);
+  const inventory=stockRows.filter(([,msku,warehouse])=>msku&&warehouse)
+   .map(([sku,msku,warehouse,available,,name,status,availableCost,...ageAndTotal])=>{
+    const shop=warehouse.replace(/美国仓$/,'');
+    const names=ownerMap.get(JSON.stringify([shop,msku,sku]))||[];
+    return [shop,msku,name,status,available,availableCost,...ageAndTotal.slice(0,-1),[...names],ageAndTotal.at(-1)];
+   });
+  const dates=sales.map(row=>row[0]).sort();
+  const fileRange=salesFile.name.match(/(\d{4}-\d{2}-\d{2})\s*[~～至]\s*(\d{4}-\d{2}-\d{2})/);
+  const declared=fileRange&&fileRange[1]<=dates[0]&&fileRange[2]>=dates.at(-1)&&fileRange[2]<=chinaDate.format(new Date());
+  const end=declared?fileRange[2]:dates.at(-1);
+  const start=shiftDay(end,-29);
+  const inventorySalesPeriod={from:start,to:end,covered:(declared?fileRange[1]:dates[0])<=start,
+   sold:new Set(sales.filter(row=>row[0]>=start&&row[0]<=end&&row[6]>0).map(row=>JSON.stringify([row[4],row[3]])))};
+  d={inventorySalesPeriod,inventory,pricing,performance,sales,stock,owners,own,online,transit:[...incoming],hasLocal:localRows.length>0};
+  configure();
+  el('analysis').hidden=false;
+  saveEnabled=true;
+  el('save-data').disabled=false;
+  el('period-control').hidden=false;
+  el('date-range').hidden=false;
+  uploadStatus.textContent='已更新 · '+sales.length+' 条销售明细 · '+online.size+' 个 Item ID 有评分或评论数据'+(performance.length?' · 已读取 '+performance.length+' 份产品表现表':'')+(performanceErrors.length?' · '+performanceErrors.join('；'):'');
+ }catch(error){if(attempt===importAttempt)uploadStatus.textContent=error.message;}
+ finally{if(attempt===importAttempt)button.disabled=false;}
+}
+for(const id of fileIds){
+ el(id).addEventListener('change',()=>{
+  const files=[...el(id).files];
+  if(!files.length)return;
+  const file=id==='performance-file'?files:files[0];
+  selectedFiles[id]=file;
+  showFile(id);
+  updateReport();
+ });
+ el(id+'-chip').querySelector('button').onclick=async()=>{
+  delete selectedFiles[id];
+  el(id).value='';
+  showFile(id);
+  updateReport();
+  try{await accessSaved('readwrite',store=>store.delete(id));}
+  catch(error){uploadStatus.textContent+=' 清除本地副本失败：'+error.message;}
+ };
+}
+el('save-data').onclick=async()=>{
+ if(!saveEnabled)return;
+ const snapshot={...selectedFiles}, attempt=importAttempt, button=el('save-data');
+ button.disabled=true;
+ try{
+  await accessSaved('readwrite',store=>{
+   for(const id of fileIds){
+    if(snapshot[id])store.put(snapshot[id],id);
+    else store.delete(id);
+   }
+  });
+  if(attempt===importAttempt)uploadStatus.textContent='已保存当前报表。下次打开此看板会自动恢复。';
+ }catch(error){
+  if(attempt===importAttempt)uploadStatus.textContent='保存失败：'+error.message;
+ }finally{
+  if(attempt===importAttempt)button.disabled=!saveEnabled;
+ }
+};
+uploadForm.addEventListener('submit',event=>{event.preventDefault();updateReport();});
+
+
+el('pricing-shop').addEventListener('change',refreshPricingOwners);
+el('pricing-apply').addEventListener('click',renderPricing);
+el('pricing-clear').addEventListener('click',()=>{
+ el('pricing-shop').value='';
+ el('pricing-owner').value='';
+ el('pricing-msku').value='';
+ el('pricing-deadline').value='';
+ refreshPricingOwners();
+ renderPricing();
+});
+setPricingRows([]);
+el('inventory-shop').addEventListener('change',updateInventoryOptions);
+el('inventory-apply').addEventListener('click',renderInventory);
+el('inventory-clear').addEventListener('click',()=>{
+ for(const id of ['inventory-shop','inventory-owner','inventory-state','inventory-available','inventory-no-sales'])el(id).value='';
+ updateInventoryOptions();
+ renderInventory();
+});
+for(const mode of ['quantity','cost'])el('age-'+mode).addEventListener('click',()=>{
+ ageMode=mode;
+ renderInventoryAge();
+});
+setInventoryRows([]);
+el('monthly-month').addEventListener('change',refreshMonthlyOptions);
+el('monthly-shop').addEventListener('change',updateMonthlyOwners);
+el('monthly-apply').addEventListener('click',()=>{
+ if(!el('monthly-cover-limit').reportValidity())return;
+ appliedMonth=el('monthly-month').value;
+ monthlyFilters=monthlyFilterIds.map(id=>el(id).value);
+ renderMonthly();
+});
+el('monthly-clear').addEventListener('click',()=>{
+ appliedMonth='';
+ el('monthly-month').value=chinaDate.format(new Date()).slice(0,7);
+ monthlyFilters=['','','',''];
+ for(const id of monthlyFilterIds)el(id).value='';
+ renderMonthly();
+});
+function showGoalFx(message){
+ el('goal-fx-status').textContent=(goalFx?'1 USD = '+goalFx.rate+' CNY · '+goalFx.date:'USD/CNY 未获取')+(message?' · '+message:'');
+}
+function validGoalFx(value){
+ return value?.base==='USD'&&value.quote==='CNY'&&Number.isFinite(value.rate)&&value.rate>0&&/^\d{4}-\d{2}-\d{2}$/.test(value.date);
+}
+try{
+ const saved=JSON.parse(localStorage.getItem(goalFxKey));
+ if(validGoalFx(saved)){goalFx=saved;showGoalFx('已缓存');}
+}catch{}
+el('goal-fetch-fx').addEventListener('click',async()=>{
+ const button=el('goal-fetch-fx');
+ button.disabled=true;showGoalFx('获取中');
+ try{
+  const response=await fetch('https://api.frankfurter.dev/v2/rate/USD/CNY',{cache:'no-store',signal:AbortSignal.timeout(10000)});
+  if(!response.ok)throw Error('汇率服务不可用');
+  const rate=await response.json();
+  if(!validGoalFx(rate))throw Error('汇率响应无效');
+  goalFx=rate;
+  showGoalFx('最新参考汇率');
+  renderGoal();
+  try{localStorage.setItem(goalFxKey,JSON.stringify(rate));}
+  catch{showGoalFx('已获取，无法缓存');}
+ }catch{showGoalFx('获取失败，请重试');}
+ finally{button.disabled=false;}
+});
+el('goal-form').addEventListener('input',()=>{
+ el('goal-status').textContent='有未保存的修改。';
+ renderGoal();
+});
+el('goal-form').addEventListener('submit',event=>{
+ event.preventDefault();
+ try{
+  const values=Object.fromEntries(goalFields.map(field=>[field,el('goal-'+field).value]));
+  localStorage.setItem(goalKey(goalMonth),JSON.stringify(values));
+  el('goal-status').textContent='已保存 '+goalMonth+' 的目标。';
+ }catch(error){el('goal-status').textContent='保存失败：'+error.message;}
+});
+el('seasonal-month').addEventListener('change',()=>{
+ refreshSeasonalTags();
+ refreshSeasonalOptions();
+});
+el('seasonal-tags').addEventListener('click',event=>{
+ const button=event.target.closest('button');
+ if(!button)return;
+ button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));
+ refreshSeasonalOptions();
+});
+el('seasonal-shop').addEventListener('change',refreshSeasonalOptions);
+el('seasonal-apply').addEventListener('click',()=>{
+ seasonalMonth=el('seasonal-month').value;
+ seasonalTags=selectedSeasonalTags();
+ seasonalShop=el('seasonal-shop').value;
+ seasonalOwner=el('seasonal-owner').value;
+ renderSeasonal();
+});
+el('seasonal-clear').addEventListener('click',()=>{
+ seasonalMonth='';seasonalTags=[];seasonalShop='';seasonalOwner='';
+ el('seasonal-shop').value='';
+ el('seasonal-owner').value='';
+ el('seasonal-month').value=chinaDate.format(new Date()).slice(0,7);
+ for(const button of el('seasonal-tags').querySelectorAll('button'))button.setAttribute('aria-pressed','false');
+ renderSeasonal();
+});
+uploadForm.reset();
+const initialAttempt=importAttempt;
+Promise.all(fileIds.map(id=>accessSaved('readonly',store=>store.get(id)))).then(files=>{
+ if(importAttempt!==initialAttempt||!files.some(Boolean))return;
+ fileIds.forEach((id,i)=>{
+  if(files[i]){selectedFiles[id]=files[i];showFile(id);}
+ });
+ updateReport();
+}).catch(error=>{
+ if(importAttempt===initialAttempt)uploadStatus.textContent='无法读取本地保存的报表：'+error.message+'。可继续手动导入。';
+});
+</script></html>
+
+
+
+
+
