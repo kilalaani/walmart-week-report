@@ -19,7 +19,7 @@ form{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:end;flex:1}label{displ
 <main class="wrap"><div id="analysis" hidden><div id="cards" class="cards"></div>
 <section><div class="section-title"><div class="tag-heading"><h2>产品表现明细</h2><button type="button" class="primary" id="save-product-tags">保存标签</button></div><div id="product-tag-status" class="muted" role="status"></div><div class="muted">广告指标按日期区间完全匹配的 Walmart 产品表现表展示。可同时选择本周和上周的导出文件。30天日均需导入产品表现表，悬停表头可查看来源。</div></div><div class="toolbar"><label>店铺<select id="shop"><option value="">全部店铺</option><option>Walmart-07-US</option><option>Walmart-21-US</option></select></label><label>产品负责人<select id="owner"></select></label><label>排序<select id="sort"><option value="units">销量降序</option><option value="money">销售额降序</option></select></label><label>搜索<input id="query" placeholder="商品名、Item ID、SKU 或 MSKU"></label></div><div class="scroll"><table class="report-table"><caption id="count"></caption><colgroup><col style="width:58px"><col style="width:120px"><col style="width:125px"><col style="width:105px"><col style="width:170px"><col style="width:72px"><col style="width:85px"><col style="width:102px"><col style="width:102px"><col style="width:125px"><col style="width:108px"><col style="width:145px"><col style="width:102px"><col style="width:113px"><col style="width:102px"><col style="width:125px"><col style="width:112px"><col style="width:105px"><col style="width:113px"><col style="width:113px"><col style="width:108px"><col style="width:125px"><col style="width:120px"></colgroup><thead><tr><th>排名</th><th>商品</th><th>Item ID</th><th>SKU</th><th>MSKU</th><th>产品标签</th><th>评分</th><th>评论数</th><th id="current-units">本周销量</th><th id="previous-units">上周销量</th><th>销售额</th><th id="report-wfs-stock">WFS可售</th><th title="取 WFS 库存表的标发在途(数量)">在途</th><th title="按店铺和 SKU 汇总清溪仓可用量；未标店铺的库存不计入">本地可用</th><th id="average-heading" title="来源：Walmart 产品表现表的 30天日均">30天日均</th><th title="WFS 可用量 ÷ 日均销量">可售天数</th><th>广告花费</th><th>本周Tacos</th><th title="本周销量与上周销量比较">环比上周</th><th>本周ACOS</th><th>上周ACOS</th><th title="广告订单量 ÷ 点击量">本周CVR</th><th>广告销售额</th><th>广告单占比</th></tr></thead><tbody id="rows"></tbody></table></div></section></div></main></div><div id="board-monthly" class="wrap" hidden><main><section class="empty-board"><h2>业绩看板</h2><p id="monthly-period" class="muted"></p><p id="monthly-status" class="muted">请先在「报表导入」导入报表。</p><section class="goal-panel" aria-labelledby="goal-title">
  <div class="goal-head"><h2 id="goal-title">每月目标进度</h2><form id="goal-form">
-  <div><button type="button" id="goal-fetch-fx">获取实时汇率</button><div id="goal-fx-status" class="muted" role="status">USD/CNY 未获取</div></div><label>目标毛利润（人民币）<input id="goal-target" type="number" min="0.01" step="0.01"></label>
+  <div><button type="button" id="goal-fetch-fx">获取实时汇率</button><label>手动汇率（备用）<input id="goal-fx-manual" type="number" min="0.0001" step="any" placeholder="USD/CNY"></label><div id="goal-fx-status" class="muted" role="status">USD/CNY 未获取</div></div><label>目标毛利润（人民币）<input id="goal-target" type="number" min="0.01" step="0.01"></label>
   <label>已统计天数<input id="goal-days" type="number" min="0" step="1" placeholder="自动"></label>
   <button type="submit" class="primary">保存目标</button>
  </form></div>
@@ -59,7 +59,7 @@ for(const button of boardButtons)button.addEventListener('click',()=>{
   if(active)entry.setAttribute('aria-current','page');
   else entry.removeAttribute('aria-current');
  }
- if(button.dataset.board==='monthly')renderMonthly();
+ if(button.dataset.board==='monthly'){renderMonthly();if(!goalFx&&!el('goal-fetch-fx').disabled)fetchGoalFx();}
  if(button.dataset.board==='seasonal')renderSeasonal();
 });
 let d;
@@ -420,6 +420,18 @@ function refreshMonthlyOptions(){
  setSelectOptions('monthly-shop','全部店铺',sales.map(row=>row[4]));
  updateMonthlyOwners();
 }
+function monthlyAdReports(reports,from,to){
+ const ends=new Map([[shiftDay(to,1),[]]]);
+ const eligible=reports.filter(r=>r.from>=from&&r.to<=to)
+  .sort((a,b)=>b.from.localeCompare(a.from)||b.to.localeCompare(a.to));
+ for(const report of eligible){
+  const rest=ends.get(shiftDay(report.to,1));
+  if(!rest)continue;
+  const existing=ends.get(report.from);
+  if(!existing||rest.length+1<existing.length)ends.set(report.from,[report,...rest]);
+ }
+ return ends.get(from)||[];
+}
 function renderMonthly(){
  const current=chinaDate.format(new Date()).slice(0,7);
  const select=el('monthly-month'), draft=select.value;
@@ -434,6 +446,7 @@ function renderMonthly(){
  refreshMonthlyOptions();
  const [selectedShop,selectedOwner,available,coverLimit]=monthlyFilters;
  const report=monthlyReady?d.performance.find(r=>r.from===from&&r.to===today):null;
+ const adReports=monthlyReady?monthlyAdReports(d.performance,from,today):[];
  const dailyReport=report||(monthlyReady
   ?d.performance.find(r=>r.to===today)||[...d.performance].sort((a,b)=>b.to.localeCompare(a.to)||b.from.localeCompare(a.from))[0]
   :null);
@@ -464,7 +477,7 @@ function renderMonthly(){
  const observed=monthlyReady?d.sales.map(row=>row[0]).filter(date=>date>=from&&date<=today).sort():[];
  el('monthly-status').textContent=!monthlyReady?'请先在「报表导入」导入报表。':!sales.length?'已导入的销量统计表中没有所选月份的销售记录。':!rows.length?'当前筛选条件下没有符合的记录。'
   :'已有销售记录日期：'+observed[0]+' 至 '+observed.at(-1)+'。WFS可售取库存快照。'
-   +(report?'广告指标来自同区间产品表现表。':'未导入同区间产品表现表，广告指标显示「—」。');
+   +(adReports.length?'广告指标来自覆盖所选月份的 '+adReports.length+' 份产品表现表。':'广告数据需单独导出 '+from+' 至 '+today+'，或导入完整覆盖此区间且互不重叠的分段报表。跨月汇总无法拆分。');
  const totals={cents:0,units:0,adsCents:0,adSalesCents:0,matchedSalesCents:0,acosSpendCents:0,adRows:0,acosRows:0};
  el('monthly-rows').replaceChildren(...rows.map(g=>{
   const keys=[...g.listings];
@@ -472,8 +485,8 @@ function renderMonthly(){
   const inTransit=incoming.length?incoming.reduce((sum,key)=>sum+transit.get(key),0).toLocaleString('zh-CN'):'—';
   const averages=keys.map(key=>dailyReport?.items.get(key)?.average).filter(value=>value!=null);
   const average=averages.length?daily.format(averages.reduce((total,value)=>total+value,0)):'—';
-  const ads=keys.map(key=>report?.items.get(key));
-  const sum=field=>ads.every(row=>row?.[field]!=null)?ads.reduce((total,row)=>total+row[field],0):null;
+  const ads=adReports.flatMap(source=>keys.map(key=>source.items.get(key)));
+  const sum=field=>ads.length&&ads.every(row=>row?.[field]!=null)?ads.reduce((total,row)=>total+row[field],0):null;
   const spend=sum('spend'), adSales=sum('sales');
   if(spend!=null&&adSales!=null){totals.adSalesCents+=Math.round(adSales*100);totals.acosSpendCents+=Math.round(spend*100);totals.acosRows++;}
   totals.cents+=g.cents;
@@ -1016,9 +1029,9 @@ function validGoalFx(value){
 }
 try{
  const saved=JSON.parse(localStorage.getItem(goalFxKey));
- if(validGoalFx(saved)){goalFx=saved;showGoalFx('已缓存');}
+ if(validGoalFx(saved)){goalFx=saved;showGoalFx(saved.manual?'已缓存手动汇率':'已缓存');}
 }catch{}
-el('goal-fetch-fx').addEventListener('click',async()=>{
+async function fetchGoalFx(){
  const button=el('goal-fetch-fx');
  button.disabled=true;showGoalFx('获取中');
  try{
@@ -1027,12 +1040,23 @@ el('goal-fetch-fx').addEventListener('click',async()=>{
   const rate=await response.json();
   if(!validGoalFx(rate))throw Error('汇率响应无效');
   goalFx=rate;
+  el('goal-fx-manual').value='';
   showGoalFx('最新参考汇率');
   renderGoal();
   try{localStorage.setItem(goalFxKey,JSON.stringify(rate));}
   catch{showGoalFx('已获取，无法缓存');}
- }catch{showGoalFx('获取失败，请重试');}
+ }catch{showGoalFx('获取失败，可填写备用汇率');}
  finally{button.disabled=false;}
+}
+el('goal-fetch-fx').addEventListener('click',fetchGoalFx);
+el('goal-fx-manual').addEventListener('change',()=>{
+ const input=el('goal-fx-manual');
+ if(!input.value||!input.reportValidity())return;
+ goalFx={base:'USD',quote:'CNY',rate:input.valueAsNumber,date:chinaDate.format(new Date()),manual:true};
+ showGoalFx('手动汇率');
+ renderGoal();
+ try{localStorage.setItem(goalFxKey,JSON.stringify(goalFx));}
+ catch{showGoalFx('手动汇率，无法缓存');}
 });
 el('goal-form').addEventListener('input',()=>{
  el('goal-status').textContent='有未保存的修改。';
