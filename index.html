@@ -15,7 +15,7 @@ form{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:end;flex:1}label{displ
 <div class="app-shell">
 <nav class="side-nav" aria-label="看板导航"><strong>沃尔玛看板</strong><button type="button" data-board="reports" aria-current="page">报表导入</button><button type="button" data-board="monthly">业绩看板</button><button type="button" data-board="pricing">价格和促销</button><button type="button" data-board="inventory">库存</button><button type="button" data-board="seasonal">标签产品销量汇总</button><button type="button" data-board="library">报表保存</button></nav>
 <div class="workspace"><div id="board-reports"><header><div class="wrap top"><div class="brand"><span class="mark" aria-hidden="true">W</span><div><h1>沃尔玛周报分析看板</h1><p id="date-range" hidden></p></div><span class="site pill">美国站 · USD</span></div>
-<div class="controls"><div id="period-control" hidden><label>分析周<select id="week"></select></label></div><form id="uploads" autocomplete="off"><div class="report-file"><label>销量统计表（必传）<input id="sales-file" type="file" accept=".xlsx" aria-required="true"></label><small class="download-path" style="color:#1e54a0">领星 → 统计 → 销量统计</small><small class="upload-support">数据支撑：销量、销售额</small><div class="file-chip" id="sales-file-chip" hidden><span></span><button type="button" aria-label="移除报表">×</button></div></div><div class="report-file"><label>WFS库存表（必传）<input id="stock-file" type="file" accept=".xlsx" aria-required="true"></label><small class="download-path" style="color:#087342">领星 → 平台仓 → WFS库存</small><small class="upload-support">数据支撑：WFS可售、在途</small><div class="file-chip" id="stock-file-chip" hidden><span></span><button type="button" aria-label="移除报表">×</button></div></div><div class="report-file"><label>全仓明细（必传）<input id="local-file" type="file" accept=".xlsx" aria-required="true"></label><small class="download-path" style="color:#7142a4">领星 → 仓库 → 全仓明细 → 下载孙行数据</small><small class="upload-support">数据支撑：本地可用、产品负责人</small><div class="file-chip" id="local-file-chip" hidden><span></span><button type="button" aria-label="移除报表">×</button></div></div><div class="report-file"><label>Walmart 在线列表（必传）<input id="online-file" type="file" accept=".xlsx" aria-required="true"></label><small class="download-path" style="color:#9e491b">领星 → 销售 → 平台商品 → Walmart</small><small class="upload-support">数据支撑：评分、评论数</small><div class="file-chip" id="online-file-chip" hidden><span></span><button type="button" aria-label="移除报表">×</button></div></div><div class="report-file"><label>Walmart产品表现表（选传，可多选）<input id="performance-file" type="file" accept=".xlsx" multiple></label><small class="download-path" style="color:#a32a62">领星 → 统计 → Walmart产品表现（建议下载自然周数据）</small><small class="upload-support">数据支撑：30天日均、广告花费</small><div class="file-chip" id="performance-file-chip" hidden><span></span></div><button type="button" id="view-report-library">查看报表</button></div><div class="report-actions"><button class="primary" id="refresh">更新看板</button><button type="button" id="save-data" disabled>保存数据</button></div><p id="upload-status" role="status">选齐四份必传 .xlsx 后自动显示结果。点击「保存数据」可在此浏览器恢复。</p></form></div></div></header>
+<div class="controls"><div id="period-control" hidden><label>分析周<select id="week"></select></label></div><form id="uploads" autocomplete="off"><div class="report-file"><label>销量统计表（必传，可多选）<input id="sales-file" type="file" accept=".xlsx" multiple aria-required="true"></label><small class="download-path" style="color:#1e54a0">领星 → 统计 → 销量统计</small><small class="upload-support">数据支撑：销量、销售额</small><div class="file-chip" id="sales-file-chip" hidden><span></span></div><button type="button" id="view-sales-library">查看报表</button></div><div class="report-file"><label>WFS库存表（必传）<input id="stock-file" type="file" accept=".xlsx" aria-required="true"></label><small class="download-path" style="color:#087342">领星 → 平台仓 → WFS库存</small><small class="upload-support">数据支撑：WFS可售、在途</small><div class="file-chip" id="stock-file-chip" hidden><span></span><button type="button" aria-label="移除报表">×</button></div></div><div class="report-file"><label>全仓明细（必传）<input id="local-file" type="file" accept=".xlsx" aria-required="true"></label><small class="download-path" style="color:#7142a4">领星 → 仓库 → 全仓明细 → 下载孙行数据</small><small class="upload-support">数据支撑：本地可用、产品负责人</small><div class="file-chip" id="local-file-chip" hidden><span></span><button type="button" aria-label="移除报表">×</button></div></div><div class="report-file"><label>Walmart 在线列表（必传）<input id="online-file" type="file" accept=".xlsx" aria-required="true"></label><small class="download-path" style="color:#9e491b">领星 → 销售 → 平台商品 → Walmart</small><small class="upload-support">数据支撑：评分、评论数</small><div class="file-chip" id="online-file-chip" hidden><span></span><button type="button" aria-label="移除报表">×</button></div></div><div class="report-file"><label>Walmart产品表现表（选传，可多选）<input id="performance-file" type="file" accept=".xlsx" multiple></label><small class="download-path" style="color:#a32a62">领星 → 统计 → Walmart产品表现（建议下载自然周数据）</small><small class="upload-support">数据支撑：30天日均、广告花费</small><div class="file-chip" id="performance-file-chip" hidden><span></span></div><button type="button" id="view-report-library">查看报表</button></div><div class="report-actions"><button class="primary" id="refresh">更新看板</button><button type="button" id="save-data" disabled>保存数据</button></div><p id="upload-status" role="status">选齐四份必传 .xlsx 后自动显示结果。点击「保存数据」可在此浏览器恢复。</p></form></div></div></header>
 <main class="wrap"><div id="analysis" hidden><div id="cards" class="cards"></div>
 <section><div class="section-title"><div class="tag-heading"><h2>产品表现明细</h2><button type="button" class="primary" id="save-product-tags">保存标签</button></div><div id="product-tag-status" class="muted" role="status"></div><div class="muted">广告指标按日期区间完全匹配的 Walmart 产品表现表展示。可同时选择本周和上周的导出文件。30天日均需导入产品表现表，悬停表头可查看来源。</div></div><div class="toolbar"><label>店铺<select id="shop"><option value="">全部店铺</option><option>Walmart-07-US</option><option>Walmart-21-US</option></select></label><label>产品负责人<select id="owner"></select></label><label>排序<select id="sort"><option value="units">销量降序</option><option value="money">销售额降序</option></select></label><label>搜索<input id="query" placeholder="商品名、Item ID、SKU 或 MSKU"></label></div><div class="scroll"><table class="report-table"><caption id="count"></caption><colgroup><col style="width:170px"><col style="width:105px"><col style="width:125px"><col style="width:120px"><col style="width:72px"><col style="width:85px"><col style="width:102px"><col style="width:102px"><col style="width:125px"><col style="width:108px"><col style="width:145px"><col style="width:102px"><col style="width:113px"><col style="width:102px"><col style="width:125px"><col style="width:112px"><col style="width:105px"><col style="width:113px"><col style="width:113px"><col style="width:108px"><col style="width:125px"><col style="width:120px"></colgroup><thead><tr><th>MSKU</th><th>SKU</th><th>Item ID</th><th>商品</th><th>产品标签</th><th>评分</th><th>评论数</th><th id="current-units">本周销量</th><th id="previous-units">上周销量</th><th>销售额</th><th id="report-wfs-stock">WFS可售</th><th title="取 WFS 库存表的标发在途(数量)">在途</th><th title="按店铺和 SKU 汇总清溪仓可用量；未标店铺的库存不计入">本地可用</th><th id="average-heading" title="来源：Walmart 产品表现表的 30天日均">30天日均</th><th title="WFS 可用量 ÷ 日均销量">可售天数</th><th>广告花费</th><th>本周Tacos</th><th title="本周销量与上周销量比较">环比上周</th><th>本周ACOS</th><th>上周ACOS</th><th title="广告订单量 ÷ 点击量">本周CVR</th><th>广告销售额</th><th>广告单占比</th></tr></thead><tbody id="rows"></tbody></table></div></section></div></main></div><div id="board-monthly" class="wrap" hidden><main><section class="empty-board"><h2>业绩看板</h2><p id="monthly-period" class="muted"></p><p id="monthly-status" class="muted">请先在「报表导入」导入报表。</p><section class="goal-panel" aria-labelledby="goal-title">
  <div class="goal-head"><h2 id="goal-title">每月目标进度</h2><form id="goal-form">
@@ -39,8 +39,8 @@ form{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:end;flex:1}label{displ
   <div class="age-chart"><div id="age-pie" role="img" aria-label="暂无库龄数据"></div><div><div id="age-legend"></div><div class="inventory-health muted"><div id="inventory-health-value" role="status">库存健康度=—</div><div>库存健康度=近30天没有销量的金额 / 在仓所有库存金额</div></div></div></div>
  </div>
 </div><div class="toolbar inventory-filters"><label>店铺<select id="inventory-shop"></select></label><label>产品负责人<select id="inventory-owner"></select></label><label>商品状态<select id="inventory-state"></select></label><label>WFS可售&gt;0<select id="inventory-available"><option value="">不限</option><option value="yes">是（大于 0）</option><option value="no">否（小于或等于 0）</option></select></label><label>WFS在仓近30天无销量<select id="inventory-no-sales"><option value="">不限</option><option value="yes">仅看在仓无销量</option></select></label><button type="button" class="primary" id="inventory-apply">确认筛选</button><button type="button" id="inventory-clear">取消筛选</button></div><p id="inventory-no-sales-status" class="muted" role="status" hidden></p><div id="inventory-scroll" class="scroll" hidden><table class="inventory-table"><colgroup><col style="width:150px"><col style="width:165px"><col style="width:240px"><col style="width:110px"><col style="width:100px"><col style="width:125px"><col style="width:145px"><col style="width:145px"><col style="width:165px"><col style="width:170px"><col style="width:165px"><col style="width:170px"><col style="width:170px"><col style="width:175px"><col style="width:170px"><col style="width:175px"><col style="width:125px"><col style="width:125px"></colgroup><thead><tr><th scope="col">店铺</th><th scope="col">MSKU</th><th scope="col">品名</th><th scope="col">商品状态</th><th scope="col">WFS可售</th><th scope="col">WFS可售成本</th><th scope="col">3个月内库龄数量</th><th scope="col">3个月内库龄成本</th><th scope="col">3-6个月内库龄数量</th><th scope="col">3-6个月内库龄(成本)</th><th scope="col">6-9个月内库龄数量</th><th scope="col">6-9个月内库龄(成本)</th><th scope="col">9-12个月内库龄数量</th><th scope="col">9-12个月内库龄(成本)</th><th scope="col">超12个月内库龄数量</th><th scope="col">超12个月内库龄(成本)</th><th scope="col">总库存(数量)</th><th scope="col">总库存(成本)</th></tr></thead><tbody id="inventory-rows"></tbody></table></div><p id="inventory-count" class="muted" aria-live="polite">已展示 0 行数据</p></section></main></div><div id="board-seasonal" class="wrap" hidden><main><section class="empty-board"><h2>标签产品销量汇总</h2><div class="toolbar inventory-filters"><label>月份<select id="seasonal-month"></select></label><div class="seasonal-tag-field"><span id="seasonal-tags-label">产品标签（可多选）</span><div id="seasonal-tags" role="group" aria-labelledby="seasonal-tags-label"></div></div><label>店铺<select id="seasonal-shop"></select></label><label>产品负责人<select id="seasonal-owner"></select></label><button type="button" class="primary" id="seasonal-apply">确认筛选</button><button type="button" id="seasonal-clear">取消筛选</button></div><p id="seasonal-status" class="muted" role="status"></p><div class="scroll"><table class="seasonal-table"><thead><tr><th scope="col">店铺</th><th scope="col">品名</th><th scope="col">MSKU</th><th scope="col">产品标签</th><th scope="col">评分</th><th scope="col">评论数</th><th scope="col">销量</th><th scope="col" title="已导入的 WFS 库存快照">WFS可售</th><th scope="col" title="WFS 库存表的标发在途(数量)">在途</th><th scope="col">销售额</th></tr></thead><tbody id="seasonal-rows"></tbody></table></div></section><section class="empty-board seasonal-copy"><label for="seasonal-text">MSKU 销量明细</label><textarea id="seasonal-text" rows="7" readonly placeholder="没有符合筛选条件的 MSKU"></textarea></section></main></div><div id="board-library" class="wrap" hidden><main><section class="empty-board">
-<h2>报表保存</h2><p class="muted">管理 Walmart 产品表现表的历史文件。其余四类报表继续在「报表导入」保存当前版本。</p>
-<div class="toolbar inventory-filters"><label>月份<select id="library-month"></select></label><label>报表类型<select id="library-type"><option>Walmart 产品表现表</option></select></label>
+<h2>报表保存</h2><p class="muted">管理销量统计表和 Walmart 产品表现表。其他报表继续在「报表导入」保存当前版本。</p>
+<div class="toolbar inventory-filters"><label>月份<select id="library-month"></select></label><label>报表类型<select id="library-type"><option value="performance-file">Walmart 产品表现表</option><option value="sales-file">销量统计表</option></select></label>
 <label>添加报表<input id="library-add" type="file" accept=".xlsx" multiple></label><button type="button" class="primary" id="library-save">保存报表</button></div>
 <p id="library-status" class="muted" role="status"></p>
 <div class="scroll"><table class="library-table"><thead><tr><th>报表类型</th><th>数据区间</th><th>文件名</th><th>操作</th></tr></thead><tbody id="library-rows"></tbody></table></div>
@@ -866,6 +866,21 @@ async function readUpload(file,columns,optional){
 }
 const fileIds=['sales-file','stock-file','local-file','online-file','performance-file'];
 const selectedFiles={};
+const salesFileCache=new WeakMap();
+const libraryTypes={'sales-file':'销量统计表','performance-file':'Walmart 产品表现表'};
+function salesReport(file){
+ if(!salesFileCache.has(file)){
+  salesFileCache.set(file,readUpload(file,[['时间','日期'],ids,['SKU'],['MSKU'],['店铺'],['品名','商品名称'],['销量'],['销售额'],['订单量']]).then(rows=>{
+   const sales=rows.filter(r=>r[0]&&r[4]).map(([date,id,sku,msku,shop,name,units,amount,orders])=>[dateValue(date),id,sku,msku,shop,name,number(units,true),number(orders),Math.round(number(amount,true)*100)]);
+   if(!sales.length)throw Error(file.name+'：没有可用的销量明细');
+   const dates=sales.map(row=>row[0]).sort(), range=libraryRange(file);
+   const observed=[dates[0],dates.at(-1)];
+   const valid=range&&range[0]<=observed[0]&&range[1]>=observed[1]&&range[1]<=chinaDate.format(new Date());
+   return {sales,range:valid?range:observed,shops:[...new Set(sales.map(row=>row[4]))].sort().join('、')};
+  }));
+ }
+ return salesFileCache.get(file);
+}
 let importAttempt=0;
 let saveEnabled=false;
 let database;
@@ -887,7 +902,11 @@ function showFile(id){
  const chip=el(id+'-chip'),file=selectedFiles[id];
  chip.hidden=!file||(Array.isArray(file)&&!file.length);
  chip.querySelector('span').textContent=Array.isArray(file)?'已添加 '+file.length+' 份报表':file?.name||'';
- if(id==='performance-file'){renderLibrary();return;}
+ if(id in libraryTypes){
+  chip.hidden=!libraryFiles(id).length;
+  chip.querySelector('span').textContent='已添加 '+libraryFiles(id).length+' 份报表';
+  renderLibrary();return;
+ }
  chip.querySelector('button').setAttribute('aria-label','移除 '+(file?.name||'报表'));
 }
 
@@ -897,10 +916,14 @@ function libraryRange(file){
  try{return dateValue(match[1])===match[1]&&dateValue(match[2])===match[2]&&match[1]<=match[2]?match.slice(1):null;}
  catch{return null;}
 }
-function libraryFiles(){return selectedFiles['performance-file']||[];}
+function libraryFiles(type=el('library-type').value){
+ const files=selectedFiles[type];
+ return Array.isArray(files)?files:files?[files]:[];
+}
+const salesMetadata=new WeakMap();
 function renderLibrary(){
- const files=libraryFiles(), month=el('library-month').value;
- const records=files.map(file=>({file,range:libraryRange(file)}));
+ const type=el('library-type').value, files=libraryFiles(type), month=el('library-month').value;
+ const records=files.map(file=>({file,range:salesMetadata.get(file)?.range||libraryRange(file)}));
  const months=new Set();
  for(const {range} of records)if(range){
   const start=Date.parse(range[0].slice(0,7)+'-01');
@@ -917,7 +940,7 @@ function renderLibrary(){
  el('library-count').textContent='已展示 '+rows.length+' / '+files.length+' 份报表';
  el('library-rows').replaceChildren(...rows.map(({file,range})=>{
   const tr=node('tr','');
-  for(const value of ['Walmart 产品表现表',range?.join(' 至 ')||'未识别',file.name]){
+  for(const value of [libraryTypes[type],range?.join(' 至 ')||'未识别',file.name]){
    const cell=tr.insertCell();cell.textContent=value;cell.title=value;
   }
   const actions=tr.insertCell();
@@ -930,8 +953,8 @@ function renderLibrary(){
   };
   remove.onclick=()=>{
    if(!confirm('移除报表「'+file.name+'」？'))return;
-   selectedFiles['performance-file']=libraryFiles().filter(entry=>entry!==file);
-   showFile('performance-file');
+   selectedFiles[type]=libraryFiles(type).filter(entry=>entry!==file);
+   showFile(type);
    el('library-status').textContent='已移除，点击「保存报表」保存变更。';
    updateReport();
   };
@@ -939,13 +962,25 @@ function renderLibrary(){
   return tr;
  }));
 }
-function addLibraryFiles(files){
- const next=[...libraryFiles()], errors=[];
- let changed=false;
+async function addLibraryFiles(type,files){
+ const errors=[], additions=[];
  for(const file of files){
-  const range=libraryRange(file);
-  if(!/\.xlsx$/i.test(file.name)||!range){errors.push(file.name+'：须为文件名含日期范围的 .xlsx');continue;}
-  const index=next.findIndex(entry=>libraryRange(entry)?.join('/')===range.join('/'));
+  try{
+   if(!/\.xlsx$/i.test(file.name))throw Error('请选择 .xlsx 文件');
+   const info=type==='sales-file'?await salesReport(file):null;
+   if(info)salesMetadata.set(file,info);
+   const range=info?.range||libraryRange(file);
+   if(!range)throw Error('文件名须包含日期范围');
+   additions.push({file,range,shops:info?.shops});
+  }catch(error){errors.push(file.name+'：'+error.message);}
+ }
+ const next=[...libraryFiles(type)];
+ let changed=false;
+ for(const {file,range,shops} of additions){
+  const index=next.findIndex(entry=>{
+   const info=salesMetadata.get(entry);
+   return (info?.range||libraryRange(entry))?.join('/')===range.join('/')&&info?.shops===shops;
+  });
   if(index>=0){
    if(!confirm('已有 '+range.join(' 至 ')+' 的报表，是否替换？'))continue;
    next[index]=file;
@@ -953,8 +988,8 @@ function addLibraryFiles(files){
   changed=true;
  }
  if(changed){
-  selectedFiles['performance-file']=next;
-  showFile('performance-file');
+  selectedFiles[type]=next;
+  showFile(type);
   updateReport();
  }
  const note=[changed?'已更新清单，点击「保存报表」保存。':'',...errors].filter(Boolean).join(' ');
@@ -964,7 +999,8 @@ function addLibraryFiles(files){
 async function updateReport(){
  const attempt=++importAttempt;
  const button=el('refresh');
- const [salesFile,stockFile,localFile,onlineFile]=fileIds.map(id=>selectedFiles[id]);
+ const salesFiles=libraryFiles('sales-file');
+ const [,stockFile,localFile,onlineFile]=fileIds.map(id=>selectedFiles[id]);
  saveEnabled=false;
  el('save-data').disabled=true;
  monthlyReady=false;
@@ -974,21 +1010,33 @@ async function updateReport(){
  setPricingRows([]);
  el('period-control').hidden=true;
  el('date-range').hidden=true;
- if(!salesFile||!stockFile||!localFile||!onlineFile){
+ if(!salesFiles.length||!stockFile||!localFile||!onlineFile){
   button.disabled=false;
-  uploadStatus.textContent=!salesFile?'请选择销量统计表（.xlsx）。':!stockFile?'请选择 WFS 库存表（.xlsx）。':!localFile?'请选择全仓明细（.xlsx）。':'请选择 Walmart 在线列表（.xlsx）。';
+  uploadStatus.textContent=!salesFiles.length?'请选择销量统计表（.xlsx）。':!stockFile?'请选择 WFS 库存表（.xlsx）。':!localFile?'请选择全仓明细（.xlsx）。':'请选择 Walmart 在线列表（.xlsx）。';
   return;
  }
  button.disabled=true;uploadStatus.textContent='正在读取表格…';
  try{
-  const [salesRows,stockRows,localRows,onlineRows]=await Promise.all([
-   readUpload(salesFile,[['时间','日期'],ids,['SKU'],['MSKU'],['店铺'],['品名','商品名称'],['销量'],['销售额'],['订单量']]),
+  const [salesReports,stockRows,localRows,onlineRows]=await Promise.all([
+   Promise.all(salesFiles.map(salesReport)),
    readUpload(stockFile,[['SKU'],['MSKU'],['仓库'],['WFS可售(数量)','WFS可售（数量）'],['标发在途(数量)','标发在途（数量）']],[["品名","标题"],["商品状态","状态"],["WFS可售(成本)","WFS可售（成本）"],["3个月内库龄(数量)","3个月内库龄（数量）"],["3个月内库龄(成本)","3个月内库龄（成本）"],["3-6个月库龄(数量)","3-6个月库龄（数量）"],["3-6个月库龄(成本)","3-6个月库龄（成本）"],["6-9个月库龄(数量)","6-9个月库龄（数量）"],["6-9个月库龄(成本)","6-9个月库龄（成本）"],["9-12个月库龄(数量)","9-12个月库龄（数量）"],["9-12个月库龄(成本)","9-12个月库龄（成本）"],["12个月以上库龄(数量)","12个月以上库龄（数量）"],["12个月以上库龄(成本)","12个月以上库龄（成本）"],["总库存(数量)","总库存（数量）"],["总库存(成本)","总库存（成本）"],["在库(数量)","在库（数量）"],["在库(成本)","在库（成本）"]]),
    readUpload(localFile,[['SKU'],['MSKU'],['店铺'],['仓库'],['可用量'],['Listing负责人','Listing 负责人','产品负责人']]),
    readUpload(onlineFile,[ids,['评分'],['评论数']],[['店铺'],['MSKU'],['标题'],['状态'],['价格'],['促销价'],['促销类型'],['划线价'],['促销开始时间'],['促销结束时间'],['促销时间'],['SKU'],['负责人','产品负责人']])
   ]);
   if(attempt!==importAttempt)return;
-  const sales=salesRows.filter(r=>r[0]&&r[4]).map(([date,id,sku,msku,shop,name,units,amount,orders])=>[dateValue(date),id,sku,msku,shop,name,number(units,true),number(orders),Math.round(number(amount,true)*100)]);
+  const byDayAndShop=new Map();
+  salesReports.forEach((report,i)=>{
+   salesMetadata.set(salesFiles[i],report);
+   const bucket=new Map();
+   for(const row of report.sales){
+    const key=JSON.stringify([row[0],row[4]]);
+    if(!bucket.has(key))bucket.set(key,[]);
+    bucket.get(key).push(row);
+   }
+   for(const [key,rows] of bucket)byDayAndShop.set(key,rows);
+  });
+  const sales=[...byDayAndShop.values()].flat();
+  renderLibrary();
   if(!sales.length||!stockRows.some(r=>r[0]&&r[1]&&r[2]))throw Error('必传表格中没有可用明细');
   const stock=Object.create(null), ownerMap=new Map(), wfs=new Map();
   const incoming=new Map();
@@ -1056,12 +1104,12 @@ async function updateReport(){
     const names=ownerMap.get(JSON.stringify([shop,msku,sku]))||[];
     return [shop,msku,name,status,available,availableCost,...ageAndTotal.slice(0,-2),[...names],...ageAndTotal.slice(-2)];
    });
-  const dates=sales.map(row=>row[0]).sort();
-  const fileRange=salesFile.name.match(/(\d{4}-\d{2}-\d{2})\s*[~～至]\s*(\d{4}-\d{2}-\d{2})/);
-  const declared=fileRange&&fileRange[1]<=dates[0]&&fileRange[2]>=dates.at(-1)&&fileRange[2]<=chinaDate.format(new Date());
-  const end=declared?fileRange[2]:dates.at(-1);
+  const ranges=salesReports.map(report=>report.range);
+  const end=ranges.map(range=>range[1]).sort().at(-1);
   const start=shiftDay(end,-29);
-  const inventorySalesPeriod={from:start,to:end,covered:(declared?fileRange[1]:dates[0])<=start,
+  const covered=Array.from({length:30},(_,i)=>shiftDay(start,i))
+   .every(day=>ranges.some(([from,to])=>from<=day&&day<=to));
+  const inventorySalesPeriod={from:start,to:end,covered,
    sold:new Set(sales.filter(row=>row[0]>=start&&row[0]<=end&&row[6]>0).map(row=>JSON.stringify([row[4],row[3]])))};
   d={inventorySalesPeriod,inventory,pricing,performance,sales,stock,owners,own,online,transit:[...incoming],hasLocal:localRows.length>0};
   configure();
@@ -1078,13 +1126,13 @@ for(const id of fileIds){
  el(id).addEventListener('change',()=>{
   const files=[...el(id).files];
   if(!files.length)return;
-  if(id==='performance-file'){addLibraryFiles(files);el(id).value='';return;}
+  if(id in libraryTypes){addLibraryFiles(id,files);el(id).value='';return;}
   const file=files[0];
   selectedFiles[id]=file;
   showFile(id);
   updateReport();
  });
- if(id==='performance-file')continue;
+ if(id in libraryTypes)continue;
  el(id+'-chip').querySelector('button').onclick=async()=>{
   delete selectedFiles[id];
   el(id).value='';
@@ -1253,15 +1301,20 @@ el('seasonal-clear').addEventListener('click',()=>{
  for(const button of el('seasonal-tags').querySelectorAll('button'))button.setAttribute('aria-pressed','false');
  renderSeasonal();
 });
-el('view-report-library').onclick=()=>document.querySelector('[data-board=library]').click();
+for(const [button,type] of [['view-report-library','performance-file'],['view-sales-library','sales-file']])el(button).onclick=()=>{
+ el('library-type').value=type;
+ el('library-month').value='';
+ document.querySelector('[data-board=library]').click();
+};
+el('library-type').addEventListener('change',()=>{el('library-month').value='';el('library-status').textContent='';renderLibrary();});
 el('library-month').addEventListener('change',renderLibrary);
-el('library-add').addEventListener('change',event=>{addLibraryFiles([...event.target.files]);event.target.value='';});
+el('library-add').addEventListener('change',event=>{addLibraryFiles(el('library-type').value,[...event.target.files]);event.target.value='';});
 el('library-save').onclick=async()=>{
- const button=el('library-save'), files=[...libraryFiles()];
+ const button=el('library-save'), type=el('library-type').value, files=[...libraryFiles(type)];
  button.disabled=true;
  try{
-  await accessSaved('readwrite',store=>files.length?store.put(files,'performance-file'):store.delete('performance-file'));
-  el('library-status').textContent='已保存 '+files.length+' 份产品表现表。';
+  await accessSaved('readwrite',store=>files.length?store.put(files,type):store.delete(type));
+  el('library-status').textContent='已保存 '+files.length+' 份'+libraryTypes[type]+'。';
  }catch(error){el('library-status').textContent='保存失败：'+error.message;}
  finally{button.disabled=false;}
 };
@@ -1273,6 +1326,7 @@ Promise.all(fileIds.map(id=>accessSaved('readonly',store=>store.get(id)))).then(
  fileIds.forEach((id,i)=>{
   if(files[i]){selectedFiles[id]=files[i];showFile(id);}
  });
+ Promise.allSettled(libraryFiles('sales-file').map(async file=>salesMetadata.set(file,await salesReport(file)))).then(renderLibrary);
  updateReport();
 }).catch(error=>{
  if(importAttempt===initialAttempt)uploadStatus.textContent='无法读取本地保存的报表：'+error.message+'。可继续手动导入。';
