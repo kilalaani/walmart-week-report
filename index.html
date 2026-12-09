@@ -1000,7 +1000,7 @@ async function sheets(file){
   return doc;
  }
  const shared=files.has('xl/sharedStrings.xml')?[...(await xml('xl/sharedStrings.xml')).getElementsByTagName('si')].map(cell=>[...cell.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
- return async function find(required,optional=[]){
+ return async function find(required,optional=[],normalize=value=>value){
   for(const name of files.keys()){
    if(!/^xl\/worksheets\/[^/]+\.xml$/.test(name))continue;
    const doc=await xml(name);
@@ -1015,9 +1015,10 @@ async function sheets(file){
     }
     return values;
    });
-   const index=rows.findIndex(row=>required.every(aliases=>aliases.some(a=>row.includes(a))));
+   const index=rows.findIndex(row=>required.every(aliases=>aliases.some(a=>row.map(normalize).includes(normalize(a)))));
    if(index<0)continue;
-   const columns=[...required,...optional].map(aliases=>rows[index].findIndex(name=>aliases.includes(name)));
+   const header=rows[index].map(normalize);
+   const columns=[...required,...optional].map(aliases=>aliases.map(name=>header.indexOf(normalize(name))).find(i=>i>=0)??-1);
    return rows.slice(index+1).filter(row=>row.some(Boolean)).map(row=>columns.map(i=>row[i]??''));
   }
   throw Error('找不到所需列（'+required.map(a=>a[0]).join('、')+'）');
@@ -1445,18 +1446,28 @@ el('depreciation-file').addEventListener('change',async event=>{
  el('depreciation-status').textContent='正在读取 '+file.name+'…';
  el('depreciation-export').disabled=true;
  try{
-  const amounts=(prefixes)=>prefixes.flatMap(p=>[p,p+'金额',p+'库龄金额',p+'(金额)',p+'（金额）',p+'库龄(金额)',p+'库龄（金额）',p+'库龄成本',p+'成本']);
-  const rows=await readUpload(file,[['订单来源渠道','订单来源','店铺'],['MSKU'],
-   amounts(['91-180天','91–180天','91－180天','91~180天','91至180天']),
-   amounts(['超过180天','180天以上','超180天','181天以上'])],[['备货人']]);
+  const normalize=value=>value.normalize('NFKC').replace(/\s+/g,'').replace(/[–—~至]/g,'-').toUpperCase();
+  const amounts=(...prefixes)=>prefixes.flatMap(p=>[p,p+'金额',p+'库龄金额',p+'(金额)',p+'库龄(金额)',p+'库龄成本',p+'成本']);
+  const common=[['订单来源渠道','订单来源','店铺'],['MSKU','渠道SKU'],amounts('91-180天')];
+  const detailed=[amounts('181-270天'),amounts('271-365天'),amounts('大于365天','超过365天','365天以上')];
+  const ownerColumn=[['备货人','备货人（财务匹配，业务填写）']];
+  const find=await sheets(file);
+  let rows;
+  try{
+   rows=await find([...common,amounts('超过180天','180天以上','超180天','181天以上')],ownerColumn,normalize);
+  }catch(error){
+   if(!error.message.startsWith('找不到所需列'))throw error;
+   rows=await find([...common,...detailed],ownerColumn,normalize);
+  }
   if(readId!==depreciationReadId)return;
   const groups=new Map();
-  for(const [channel,msku,first,second,owner] of rows){
+  for(const [channel,msku,...amounts] of rows){
    if(!channel||!msku||/^(合计|总计)$/.test(channel))continue;
    const key=depreciationKey(channel,msku);
    if(!groups.has(key))groups.set(key,{channel,msku,cents:0,owners:new Set()});
    const group=groups.get(key);
-   for(const amount of [first,second]){
+   const owner=amounts.pop();
+   for(const amount of amounts){
     const value=amount.replace(/[￥¥，]/g,c=>c==='，'?',':'').trim();
     if(value&&!/^(—|-)$/u.test(value))group.cents+=Math.round(number(value)*100);
    }
