@@ -1387,7 +1387,7 @@ el('monthly-apply').addEventListener('click',()=>{
  monthlyFilters=monthlyFilterIds.map(id=>el(id).value);
  renderMonthly();
 });
-const monthlyHeaders=[...document.querySelectorAll('.monthly-table thead th')];
+const monthlyHeaders=[...document.querySelectorAll('#board-monthly .monthly-table thead th')];
 for(const header of monthlyHeaders.slice(2)){
  const label=header.textContent;
  header.dataset.exportLabel=label;
@@ -1437,6 +1437,32 @@ const depreciationKey=(channel,msku)=>JSON.stringify([channel.trim().toLowerCase
 let depreciationSource=[], depreciationVisible=[], depreciationError='', depreciationFilename='', depreciationReadId=0;
 let depreciationMonth=chinaDate.format(new Date()).slice(0,7), depreciationFilters=['','',''];
 el('depreciation-month').value=depreciationMonth;
+let depreciationOrder=null;
+const depreciationSortButtons=[];
+for(const [column,header] of [...document.querySelectorAll('#board-depreciation th')].entries()){
+ const controls=document.createElement('span');
+ controls.className='report-sort-arrows';
+ for(const [direction,label,symbol] of [[1,'升序','▲'],[-1,'降序','▼']]){
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=symbol;
+  button.setAttribute('aria-label',depreciationHeaders[column]+' '+label);
+  button.setAttribute('aria-pressed','false');
+  depreciationSortButtons.push(button);
+  button.addEventListener('click',()=>{
+   depreciationOrder={column,direction};
+   for(const other of depreciationSortButtons){
+    other.setAttribute('aria-pressed',String(other===button));
+    other.closest('th').removeAttribute('aria-sort');
+   }
+   header.setAttribute('aria-sort',direction===1?'ascending':'descending');
+   renderDepreciation();
+  });
+  controls.append(button);
+ }
+ header.append(controls);
+}
+
 
 el('depreciation-file').addEventListener('change',async event=>{
  const file=event.target.files[0];
@@ -1474,7 +1500,7 @@ el('depreciation-file').addEventListener('change',async event=>{
    if(owner)group.owners.add(owner);
   }
   if(!groups.size)throw Error('表格中没有可用的渠道和 MSKU 明细');
-  depreciationSource=[...groups.values()];
+  depreciationSource=[...groups.values()].filter(group=>group.cents>0);
   depreciationFilename=file.name;
   depreciationFilters=['','',''];
   for(const id of ['channel','owner','search'])el('depreciation-'+id).value='';
@@ -1532,6 +1558,22 @@ function renderDepreciation(){
  }
  const [channel,owner,term]=depreciationFilters;
  depreciationVisible=rows.filter(({names,values})=>(!channel||values[0]===channel)&&(!owner||names.has(owner))&&values[1].toLowerCase().includes(term)).map(row=>row.values);
+ if(depreciationOrder){
+  const {column,direction}=depreciationOrder;
+  const value=row=>{
+   const text=String(row[column]).trim();
+   if(!text)return null;
+   if(column<2)return text;
+   const numeric=Number(text.replaceAll(',',''));
+   return Number.isFinite(numeric)?numeric:null;
+  };
+  depreciationVisible.sort((left,right)=>{
+   const a=value(left), b=value(right);
+   if(a===null)return b===null?0:1;
+   if(b===null)return -1;
+   return direction*(column<2?a.localeCompare(b,'zh-CN',{numeric:true}):a-b);
+  });
+ }
  el('depreciation-rows').replaceChildren(...depreciationVisible.map(values=>{
   const tr=document.createElement('tr');
   for(const value of values){const td=tr.insertCell();td.textContent=value===''?'—':value;td.title=td.textContent;}
@@ -1540,7 +1582,7 @@ function renderDepreciation(){
  el('depreciation-export').disabled=!depreciationVisible.length;
  el('depreciation-status').textContent=[
   depreciationError,
-  depreciationFilename?depreciationFilename+' · '+depreciationMonth+' · 已展示 '+depreciationVisible.length+' 行':'请选择存货跌价表（.xlsx）。',
+  depreciationFilename?depreciationFilename+' · '+depreciationMonth+' · 已展示 '+depreciationVisible.length+' 行'+(depreciationSource.length?'':' · 无跌价金额大于 0 的记录'):'请选择存货跌价表（.xlsx）。',
   depreciationFilename&&!monthlyReady?'请在「报表导入」加载库存和销量数据。':'',
   depreciationFilename&&monthlyReady&&!rollingCovered?'近30天销量报表覆盖不足时留空。':''
  ].filter(Boolean).join(' · ');
