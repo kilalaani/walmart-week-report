@@ -38,7 +38,16 @@ form{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:end;flex:1}label{displ
   <div class="scroll"><table class="age-table"><thead><tr><th scope="col">店铺</th><th scope="col">3个月内库龄</th><th scope="col">超3个月库龄</th></tr></thead><tbody id="age-rows"></tbody></table></div>
   <div class="age-chart"><div id="age-pie" role="img" aria-label="暂无库龄数据"></div><div><div id="age-legend"></div><div class="inventory-health muted"><div id="inventory-health-value" role="status">库存健康度=—</div><div>库存健康度=近30天没有销量的金额 / 在仓所有库存金额</div></div></div></div>
  </div>
-</div><div class="toolbar inventory-filters"><label>店铺<select id="inventory-shop"></select></label><label>产品负责人<select id="inventory-owner"></select></label><label>商品状态<select id="inventory-state"></select></label><label>WFS可售&gt;0<select id="inventory-available"><option value="">不限</option><option value="yes">是（大于 0）</option><option value="no">否（小于或等于 0）</option></select></label><label>WFS在仓近30天无销量<select id="inventory-no-sales"><option value="">不限</option><option value="yes">仅看在仓无销量</option></select></label><button type="button" class="primary" id="inventory-apply">确认筛选</button><button type="button" id="inventory-clear">取消筛选</button></div><p id="inventory-no-sales-status" class="muted" role="status" hidden></p><div id="inventory-scroll" class="scroll" hidden><table class="inventory-table"><colgroup><col style="width:150px"><col style="width:165px"><col style="width:240px"><col style="width:110px"><col style="width:100px"><col style="width:125px"><col style="width:145px"><col style="width:145px"><col style="width:165px"><col style="width:170px"><col style="width:165px"><col style="width:170px"><col style="width:170px"><col style="width:175px"><col style="width:170px"><col style="width:175px"><col style="width:125px"><col style="width:125px"></colgroup><thead><tr><th scope="col">店铺</th><th scope="col">MSKU</th><th scope="col">品名</th><th scope="col">商品状态</th><th scope="col">WFS可售</th><th scope="col">WFS可售成本</th><th scope="col">3个月内库龄数量</th><th scope="col">3个月内库龄成本</th><th scope="col">3-6个月内库龄数量</th><th scope="col">3-6个月内库龄(成本)</th><th scope="col">6-9个月内库龄数量</th><th scope="col">6-9个月内库龄(成本)</th><th scope="col">9-12个月内库龄数量</th><th scope="col">9-12个月内库龄(成本)</th><th scope="col">超12个月内库龄数量</th><th scope="col">超12个月内库龄(成本)</th><th scope="col">总库存(数量)</th><th scope="col">总库存(成本)</th></tr></thead><tbody id="inventory-rows"></tbody></table></div><p id="inventory-count" class="muted" aria-live="polite">已展示 0 行数据</p></section></main></div><div id="board-depreciation" class="wrap" hidden><main><section class="empty-board"><h2>每月存货跌价</h2></section></main></div><div id="board-seasonal" class="wrap" hidden><main><section class="empty-board"><h2>标签产品销量汇总</h2><div class="toolbar inventory-filters"><label>月份<select id="seasonal-month"></select></label><div class="seasonal-tag-field"><span id="seasonal-tags-label">产品标签（可多选）</span><div id="seasonal-tags" role="group" aria-labelledby="seasonal-tags-label"></div></div><label>店铺<select id="seasonal-shop"></select></label><label>产品负责人<select id="seasonal-owner"></select></label><button type="button" class="primary" id="seasonal-apply">确认筛选</button><button type="button" id="seasonal-clear">取消筛选</button><button type="button" id="seasonal-export" disabled>导出表格</button><button type="button" class="primary" id="save-seasonal-targets">保存目标销量</button><span id="seasonal-target-status" class="muted" role="status"></span></div><p id="seasonal-status" class="muted" role="status"></p><div class="scroll"><table class="seasonal-table"><thead><tr><th scope="col">店铺</th><th scope="col">品名</th><th scope="col">MSKU</th><th scope="col">产品标签</th><th scope="col">是否考核</th><th scope="col">评分</th><th scope="col">评论数</th><th scope="col">目标销量</th><th scope="col">销量</th><th scope="col" title="已导入的 WFS 库存快照">WFS可售</th><th scope="col" title="WFS 库存表的标发在途(数量)">在途</th><th scope="col">销售额</th></tr></thead><tbody id="seasonal-rows"></tbody></table></div></section><section class="empty-board seasonal-copy"><label id="seasonal-text-label">MSKU 销量明细</label><pre id="seasonal-text" tabindex="0" aria-labelledby="seasonal-text-label"></pre></section></main></div><div id="board-library" class="wrap" hidden><main><section class="empty-board">
+</div><div class="toolbar inventory-filters"><label>店铺<select id="inventory-shop"></select></label><label>产品负责人<select id="inventory-owner"></select></label><label>商品状态<select id="inventory-state"></select></label><label>WFS可售&gt;0<select id="inventory-available"><option value="">不限</option><option value="yes">是（大于 0）</option><option value="no">否（小于或等于 0）</option></select></label><label>WFS在仓近30天无销量<select id="inventory-no-sales"><option value="">不限</option><option value="yes">仅看在仓无销量</option></select></label><button type="button" class="primary" id="inventory-apply">确认筛选</button><button type="button" id="inventory-clear">取消筛选</button></div><p id="inventory-no-sales-status" class="muted" role="status" hidden></p><div id="inventory-scroll" class="scroll" hidden><table class="inventory-table"><colgroup><col style="width:150px"><col style="width:165px"><col style="width:240px"><col style="width:110px"><col style="width:100px"><col style="width:125px"><col style="width:145px"><col style="width:145px"><col style="width:165px"><col style="width:170px"><col style="width:165px"><col style="width:170px"><col style="width:170px"><col style="width:175px"><col style="width:170px"><col style="width:175px"><col style="width:125px"><col style="width:125px"></colgroup><thead><tr><th scope="col">店铺</th><th scope="col">MSKU</th><th scope="col">品名</th><th scope="col">商品状态</th><th scope="col">WFS可售</th><th scope="col">WFS可售成本</th><th scope="col">3个月内库龄数量</th><th scope="col">3个月内库龄成本</th><th scope="col">3-6个月内库龄数量</th><th scope="col">3-6个月内库龄(成本)</th><th scope="col">6-9个月内库龄数量</th><th scope="col">6-9个月内库龄(成本)</th><th scope="col">9-12个月内库龄数量</th><th scope="col">9-12个月内库龄(成本)</th><th scope="col">超12个月内库龄数量</th><th scope="col">超12个月内库龄(成本)</th><th scope="col">总库存(数量)</th><th scope="col">总库存(成本)</th></tr></thead><tbody id="inventory-rows"></tbody></table></div><p id="inventory-count" class="muted" aria-live="polite">已展示 0 行数据</p></section></main></div><div id="board-depreciation" class="wrap" hidden><main><section class="empty-board"><h2>每月存货跌价</h2><div class="toolbar inventory-filters">
+<label>导入存货跌价表<input id="depreciation-file" type="file" accept=".xlsx"></label>
+<label>订单来源<select id="depreciation-channel"><option value="">全部来源</option></select></label>
+<label>备货人<select id="depreciation-owner"><option value="">全部备货人</option></select></label>
+<label>MSKU 搜索<input id="depreciation-search" type="search" placeholder="输入 MSKU"></label>
+<label>月份<input id="depreciation-month" type="month" required></label>
+<button type="button" class="primary" id="depreciation-apply">确认筛选</button><button type="button" id="depreciation-clear">取消筛选</button>
+<button type="button" id="depreciation-export" style="margin-left:auto" disabled>导出表格</button>
+</div><p id="depreciation-status" class="muted" role="status">请选择存货跌价表（.xlsx）。</p>
+<div class="scroll"><table class="monthly-table" style="min-width:820px"><thead><tr><th scope="col">订单来源渠道</th><th scope="col">MSKU</th><th scope="col">存货跌价金额</th><th scope="col">在仓库存</th><th scope="col">近30天销量</th><th scope="col">目标销量</th><th scope="col">实际销量</th></tr></thead><tbody id="depreciation-rows"></tbody></table></div></section></main></div><div id="board-seasonal" class="wrap" hidden><main><section class="empty-board"><h2>标签产品销量汇总</h2><div class="toolbar inventory-filters"><label>月份<select id="seasonal-month"></select></label><div class="seasonal-tag-field"><span id="seasonal-tags-label">产品标签（可多选）</span><div id="seasonal-tags" role="group" aria-labelledby="seasonal-tags-label"></div></div><label>店铺<select id="seasonal-shop"></select></label><label>产品负责人<select id="seasonal-owner"></select></label><button type="button" class="primary" id="seasonal-apply">确认筛选</button><button type="button" id="seasonal-clear">取消筛选</button><button type="button" id="seasonal-export" disabled>导出表格</button><button type="button" class="primary" id="save-seasonal-targets">保存目标销量</button><span id="seasonal-target-status" class="muted" role="status"></span></div><p id="seasonal-status" class="muted" role="status"></p><div class="scroll"><table class="seasonal-table"><thead><tr><th scope="col">店铺</th><th scope="col">品名</th><th scope="col">MSKU</th><th scope="col">产品标签</th><th scope="col">是否考核</th><th scope="col">评分</th><th scope="col">评论数</th><th scope="col">目标销量</th><th scope="col">销量</th><th scope="col" title="已导入的 WFS 库存快照">WFS可售</th><th scope="col" title="WFS 库存表的标发在途(数量)">在途</th><th scope="col">销售额</th></tr></thead><tbody id="seasonal-rows"></tbody></table></div></section><section class="empty-board seasonal-copy"><label id="seasonal-text-label">MSKU 销量明细</label><pre id="seasonal-text" tabindex="0" aria-labelledby="seasonal-text-label"></pre></section></main></div><div id="board-library" class="wrap" hidden><main><section class="empty-board">
 <h2>报表存档</h2><p class="muted">管理销量统计表和 Walmart 产品表现表。其他报表继续在「报表导入」保存当前版本。</p>
 <div class="toolbar inventory-filters"><label>月份<select id="library-month"></select></label><label>报表类型<select id="library-type"><option value="performance-file">Walmart 产品表现表</option><option value="sales-file">销量统计表</option></select></label>
 <label>添加报表<input id="library-add" type="file" accept=".xlsx" multiple></label><button type="button" class="primary" id="library-save">保存报表</button></div>
@@ -68,6 +77,7 @@ for(const button of boardButtons)button.addEventListener('click',()=>{
  }
  if(button.dataset.board==='monthly'){renderMonthly();if(!goalFx&&!el('goal-fetch-fx').disabled)fetchGoalFx();}
  if(button.dataset.board==='seasonal')renderSeasonal();
+ if(button.dataset.board==='depreciation')renderDepreciation();
  if(button.dataset.board==='library')renderLibrary();
 });
 let d;
@@ -1208,7 +1218,7 @@ async function updateReport(){
   renderLibrary();
   if(!sales.length||!stockRows.some(r=>r[0]&&r[1]&&r[2]))throw Error('必传表格中没有可用明细');
   const stock=Object.create(null), ownerMap=new Map(), wfs=new Map();
-  const warehouseAvailable=new Map(), warehouseCost=new Map(), stockers=new Map();
+  const warehouseAvailable=new Map(), warehouseCost=new Map(), stockers=new Map(), warehouseUnits=new Map();
   const incoming=new Map();
   for(const row of stockRows){
    const [sku,msku,warehouse,count,inTransit]=row;
@@ -1217,6 +1227,7 @@ async function updateReport(){
    const key=JSON.stringify([shop,msku,sku]);
    wfs.set(key,(wfs.get(key)??0)+number(count));
    incoming.set(key,(incoming.get(key)??0)+number(inTransit));
+   if(row[20]!=='')warehouseUnits.set(key,(warehouseUnits.get(key)??0)+number(row[20]));
    if(row[21]!=='')warehouseCost.set(key,(warehouseCost.get(key)??0)+number(row[21]));
   }
   for(const [sku,msku,shop,warehouse,count,owner,stocker] of localRows){
@@ -1292,7 +1303,7 @@ async function updateReport(){
   const inventorySalesPeriod={from:start,to:end,covered,
    sold:new Set(sales.filter(row=>row[0]>=start&&row[0]<=end&&row[6]>0).map(row=>JSON.stringify([row[4],row[3]])))};
   const onlineProducts=onlineRows.map(([id,,,shop,msku,title,,,,,,,,sku,,name])=>[null,id,sku,msku,shop,name||title]);
-  d={stockers,warehouseAvailable,warehouseCost,salesRanges:ranges,onlineProducts,inventorySalesPeriod,inventory,pricing,performance,sales,stock,owners,own,online,transit:[...incoming],hasLocal:localRows.length>0};
+  d={stockers,warehouseAvailable,warehouseCost,warehouseUnits,salesRanges:ranges,onlineProducts,inventorySalesPeriod,inventory,pricing,performance,sales,stock,owners,own,online,transit:[...incoming],hasLocal:localRows.length>0};
   configure();
   el('analysis').hidden=false;
   saveEnabled=true;
@@ -1419,6 +1430,128 @@ function downloadRowsCsv(filename,rows){
  link.href=url;link.download=filename;link.click();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+
+const depreciationHeaders=['订单来源渠道','MSKU','存货跌价金额','在仓库存','近30天销量','目标销量','实际销量'];
+const depreciationKey=(channel,msku)=>JSON.stringify([channel.trim().toLowerCase(),msku.trim().toLowerCase()]);
+let depreciationSource=[], depreciationVisible=[], depreciationError='', depreciationFilename='', depreciationReadId=0;
+let depreciationMonth=chinaDate.format(new Date()).slice(0,7), depreciationFilters=['','',''];
+el('depreciation-month').value=depreciationMonth;
+
+el('depreciation-file').addEventListener('change',async event=>{
+ const file=event.target.files[0];
+ if(!file)return;
+ const readId=++depreciationReadId;
+ event.target.value='';
+ el('depreciation-status').textContent='正在读取 '+file.name+'…';
+ el('depreciation-export').disabled=true;
+ try{
+  const amounts=(prefixes)=>prefixes.flatMap(p=>[p,p+'金额',p+'库龄金额',p+'(金额)',p+'（金额）',p+'库龄(金额)',p+'库龄（金额）',p+'库龄成本',p+'成本']);
+  const rows=await readUpload(file,[['订单来源渠道','订单来源','店铺'],['MSKU'],
+   amounts(['91-180天','91–180天','91－180天','91~180天','91至180天']),
+   amounts(['超过180天','180天以上','超180天','181天以上'])],[['备货人']]);
+  if(readId!==depreciationReadId)return;
+  const groups=new Map();
+  for(const [channel,msku,first,second,owner] of rows){
+   if(!channel||!msku||/^(合计|总计)$/.test(channel))continue;
+   const key=depreciationKey(channel,msku);
+   if(!groups.has(key))groups.set(key,{channel,msku,cents:0,owners:new Set()});
+   const group=groups.get(key);
+   for(const amount of [first,second]){
+    const value=amount.replace(/[￥¥，]/g,c=>c==='，'?',':'').trim();
+    if(value&&!/^(—|-)$/u.test(value))group.cents+=Math.round(number(value)*100);
+   }
+   if(owner)group.owners.add(owner);
+  }
+  if(!groups.size)throw Error('表格中没有可用的渠道和 MSKU 明细');
+  depreciationSource=[...groups.values()];
+  depreciationFilename=file.name;
+  depreciationFilters=['','',''];
+  for(const id of ['channel','owner','search'])el('depreciation-'+id).value='';
+  depreciationError='';
+ }catch(error){
+  if(readId!==depreciationReadId)return;
+  depreciationError=error.message;
+ }
+ renderDepreciation();
+});
+function renderDepreciation(){
+ const [from,to]=monthlyRange(depreciationMonth);
+ const ranges=(monthlyReady?d.salesRanges:[])||[];
+ const end=ranges.reduce((latest,[a,b])=>a<=to&&b>=from?[latest,b<to?b:to].sort().at(-1):latest,'');
+ const start=end?shiftDay(end,-29):'';
+ const covered=(first,last)=>Boolean(first&&last)&&Array.from({length:Math.round((Date.parse(last)-Date.parse(first))/86400000)+1},(_,i)=>shiftDay(first,i)).every(day=>ranges.some(([a,b])=>a<=day&&day<=b));
+ const rollingCovered=covered(start,end), monthCovered=covered(from,end);
+ const metrics=new Map();
+ const get=(channel,msku)=>{
+  const key=depreciationKey(channel,msku);
+  if(!metrics.has(key))metrics.set(key,{channel,msku,stock:null,rolling:0,actual:0,stockers:new Set(),owners:new Set()});
+  return metrics.get(key);
+ };
+ if(monthlyReady){
+  for(const [key,units] of d.warehouseUnits||[]){
+   const [channel,msku]=JSON.parse(key), row=get(channel,msku);
+   row.stock=(row.stock??0)+units;
+  }
+  for(const [source,field] of [[d.stockers,'stockers'],[owners,'owners']]){
+   for(const [key,names] of source||[]){
+    const [channel,msku]=JSON.parse(key);
+    for(const name of names)get(channel,msku)[field].add(name);
+   }
+  }
+  for(const [date,,sku,msku,channel,,units] of d.sales){
+   if(!msku||!channel||date>end||date<(start&&start<from?start:from))continue;
+   const row=get(channel,msku);
+   if(date>=from)row.actual+=units;
+   if(date>=start)row.rolling+=units;
+  }
+ }
+ const rows=depreciationSource.map(({channel,msku,cents,owners})=>{
+  const data=metrics.get(depreciationKey(channel,msku));
+  const names=owners.size?owners:data?.stockers.size?data.stockers:data?.owners||new Set();
+  const target=seasonalTargets.get(JSON.stringify([depreciationMonth,data?.channel||channel,data?.msku||msku]))||'';
+  return {names,values:[channel,msku,(cents/100).toFixed(2),data?.stock??'',rollingCovered?data?.rolling??0:'',target,monthCovered?data?.actual??0:'']};
+ });
+ for(const [id,values,label] of [
+  ['channel',rows.map(row=>row.values[0]),'全部来源'],
+  ['owner',rows.flatMap(row=>[...row.names]),'全部备货人']
+ ]){
+  const select=el('depreciation-'+id), current=select.value;
+  select.replaceChildren(new Option(label,''),...[...new Set(values)].sort((a,b)=>a.localeCompare(b,'zh-CN')).map(value=>new Option(value,value)));
+  if([...select.options].some(option=>option.value===current))select.value=current;
+ }
+ const [channel,owner,term]=depreciationFilters;
+ depreciationVisible=rows.filter(({names,values})=>(!channel||values[0]===channel)&&(!owner||names.has(owner))&&values[1].toLowerCase().includes(term)).map(row=>row.values);
+ el('depreciation-rows').replaceChildren(...depreciationVisible.map(values=>{
+  const tr=document.createElement('tr');
+  for(const value of values){const td=tr.insertCell();td.textContent=value===''?'—':value;td.title=td.textContent;}
+  return tr;
+ }));
+ el('depreciation-export').disabled=!depreciationVisible.length;
+ el('depreciation-status').textContent=[
+  depreciationError,
+  depreciationFilename?depreciationFilename+' · '+depreciationMonth+' · 已展示 '+depreciationVisible.length+' 行':'请选择存货跌价表（.xlsx）。',
+  depreciationFilename&&!monthlyReady?'请在「报表导入」加载库存和销量数据。':'',
+  depreciationFilename&&monthlyReady&&!rollingCovered?'近30天销量报表覆盖不足时留空。':''
+ ].filter(Boolean).join(' · ');
+}
+el('depreciation-apply').addEventListener('click',()=>{
+ const month=el('depreciation-month');
+ if(!month.reportValidity())return;
+ depreciationMonth=month.value;
+ depreciationFilters=['channel','owner','search'].map(id=>el('depreciation-'+id).value.trim());
+ depreciationFilters[2]=depreciationFilters[2].toLowerCase();
+ renderDepreciation();
+});
+el('depreciation-clear').addEventListener('click',()=>{
+ for(const id of ['channel','owner','search'])el('depreciation-'+id).value='';
+ el('depreciation-month').value=depreciationMonth;
+ depreciationFilters=['','',''];
+ renderDepreciation();
+});
+el('depreciation-export').addEventListener('click',()=>{
+ if(depreciationVisible.length)downloadRowsCsv('每月存货跌价-'+depreciationMonth+'.csv',[depreciationHeaders,...depreciationVisible]);
+});
+
 el('monthly-clear').addEventListener('click',()=>{
  appliedMonth='';
  el('monthly-month').value=chinaDate.format(new Date()).slice(0,7);
