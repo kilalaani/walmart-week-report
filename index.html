@@ -1433,6 +1433,8 @@ function downloadRowsCsv(filename,rows){
 }
 
 const depreciationHeaders=['订单来源渠道','MSKU','存货跌价金额','在仓库存','近30天销量','目标销量','实际销量'];
+const depreciationExportHeaders=['店铺','备货人','自定义SKU','MSKU','中文名','全仓可售数量','存货跌价库存金额','30天销量','目标销量','实际销量'];
+let depreciationExportDetails=new Map();
 const depreciationKey=(channel,msku)=>JSON.stringify([channel.trim().toLowerCase(),msku.trim().toLowerCase()]);
 let depreciationSource=[], depreciationVisible=[], depreciationError='', depreciationFilename='', depreciationReadId=0;
 let depreciationMonth=chinaDate.format(new Date()).slice(0,7), depreciationFilters=['','',''];
@@ -1476,23 +1478,25 @@ el('depreciation-file').addEventListener('change',async event=>{
   const amounts=(...prefixes)=>prefixes.flatMap(p=>[p,p+'金额',p+'库龄金额',p+'(金额)',p+'库龄(金额)',p+'库龄成本',p+'成本']);
   const common=[['订单来源渠道','订单来源','店铺'],['MSKU','渠道SKU'],amounts('91-180天')];
   const detailed=[amounts('181-270天'),amounts('271-365天'),amounts('大于365天','超过365天','365天以上')];
-  const ownerColumn=[['备货人','备货人（财务匹配，业务填写）']];
+  const detailColumns=[['备货人','备货人（财务匹配，业务填写）'],['自定义SKU','SKU'],['中文名（公式）','中文名','品名']];
   const find=await sheets(file);
   let rows;
   try{
-   rows=await find([...common,amounts('超过180天','180天以上','超180天','181天以上')],ownerColumn,normalize);
+   rows=await find([...common,amounts('超过180天','180天以上','超180天','181天以上')],detailColumns,normalize);
   }catch(error){
    if(!error.message.startsWith('找不到所需列'))throw error;
-   rows=await find([...common,...detailed],ownerColumn,normalize);
+   rows=await find([...common,...detailed],detailColumns,normalize);
   }
   if(readId!==depreciationReadId)return;
   const groups=new Map();
   for(const [channel,msku,...amounts] of rows){
    if(!channel||!msku||/^(合计|总计)$/.test(channel))continue;
    const key=depreciationKey(channel,msku);
-   if(!groups.has(key))groups.set(key,{channel,msku,cents:0,owners:new Set()});
+   if(!groups.has(key))groups.set(key,{channel,msku,cents:0,owners:new Set(),skus:new Set(),names:new Set()});
    const group=groups.get(key);
-   const owner=amounts.pop();
+   const [owner,sku,name]=amounts.splice(-3);
+   if(sku)group.skus.add(sku);
+   if(name)group.names.add(name);
    for(const amount of amounts){
     const value=amount.replace(/[￥¥，]/g,c=>c==='，'?',':'').trim();
     if(value&&!/^(—|-)$/u.test(value))group.cents+=Math.round(number(value)*100);
@@ -1542,9 +1546,15 @@ function renderDepreciation(){
    if(date>=start)row.rolling+=units;
   }
  }
- const rows=depreciationSource.map(({channel,msku,cents,owners})=>{
+ depreciationExportDetails=new Map();
+ const rows=depreciationSource.map(({channel,msku,cents,owners,skus,names:titles})=>{
   const data=metrics.get(depreciationKey(channel,msku));
   const names=owners.size?owners:data?.stockers.size?data.stockers:data?.owners||new Set();
+  const shop=data?.channel||channel;
+  const quantities=[...skus].map(sku=>monthlyReady?d.warehouseAvailable?.get(JSON.stringify([shop,sku])):undefined);
+  const available=quantities.length&&quantities.every(quantity=>quantity!=null)
+   ?quantities.reduce((sum,quantity)=>sum+quantity,0):'';
+  depreciationExportDetails.set(depreciationKey(channel,msku),[[...names].join('、'),[...skus].join('、'),[...titles].join('、'),available]);
   const target=seasonalTargets.get(JSON.stringify([depreciationMonth,data?.channel||channel,data?.msku||msku]))||'';
   return {names,values:[channel,msku,(cents/100).toFixed(2),data?.stock??'',rollingCovered?data?.rolling??0:'',target,monthCovered?data?.actual??0:'']};
  });
@@ -1602,7 +1612,12 @@ el('depreciation-clear').addEventListener('click',()=>{
  renderDepreciation();
 });
 el('depreciation-export').addEventListener('click',()=>{
- if(depreciationVisible.length)downloadRowsCsv('每月存货跌价-'+depreciationMonth+'.csv',[depreciationHeaders,...depreciationVisible]);
+ if(!depreciationVisible.length)return;
+ const rows=depreciationVisible.map(([shop,msku,cost,,rolling,target,actual])=>{
+  const [owner,sku,title,available]=depreciationExportDetails.get(depreciationKey(shop,msku));
+  return [shop,owner,sku,msku,title,available,cost,rolling,target,actual];
+ });
+ downloadRowsCsv('每月存货跌价-'+depreciationMonth+'.csv',[depreciationExportHeaders,...rows]);
 });
 
 el('monthly-clear').addEventListener('click',()=>{
