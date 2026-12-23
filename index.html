@@ -325,7 +325,7 @@ let goalMonth='', goalAutoDays=0, goalMonthDays=0;
 const goalFields=['target','days','margin'];
 const goalCurrency=new Intl.NumberFormat('zh-CN',{style:'currency',currency:'CNY',minimumFractionDigits:2,maximumFractionDigits:2});
 const goalFxKey='walmart-usd-cny-rate';
-let goalFx=null, goalSales=null, weeklySales=null, weeklyFxRequested=false;
+let goalFx=null, goalSales=null, weeklySalesByMonth=new Map(), weeklyFxRequested=false;
 const goalKey=month=>'walmart-monthly-goal-cny:'+month;
 function renderGoal(){
  const read=field=>{
@@ -335,6 +335,7 @@ function renderGoal(){
  const target=read('target'),days=read('days')??goalAutoDays;
  const margin=read('margin')??16;
  el('goal-rate-label').textContent=margin+'%';
+ showWeeklyProfit();
  const actual=goalSales!=null&&goalFx?goalSales*margin/100*goalFx.rate:null;
  const progress=target>0&&actual!=null?actual/target:null;
  const expected=days/goalMonthDays;
@@ -776,6 +777,7 @@ function render(){
  const prior=new Map();
  const groups=new Map();
  let units=0,total=0;
+ weeklySalesByMonth=new Map();
  for(const [day,id,sku,msku,store,name,quantity,orders,cents] of d.sales){
    if(shop&&shop!==store) continue;
 
@@ -791,6 +793,8 @@ function render(){
    if(!g.mskus.has(sku))g.mskus.set(sku,new Set());
    if(msku)g.mskus.get(sku).add(msku);
    g.listings.add(listing);
+   const month=day.slice(0,7);
+   weeklySalesByMonth.set(month,(weeklySalesByMonth.get(month)??0)+cents);
    g.orders+=orders;g.units+=quantity;g.money+=cents;units+=quantity;total+=cents;
  }
  const listings=new Set([...groups.values()].flatMap(g=>[...g.listings]));
@@ -804,7 +808,7 @@ function render(){
   if(label==='周毛利润'){metric.id='weekly-profit'; card.append(Object.assign(node('div',''),{className:'muted',id:'weekly-profit-fx'}));}
   return card;
  }));
- weeklySales=total/100;
+
  showWeeklyProfit();
  if(!goalFx&&!weeklyFxRequested){
   weeklyFxRequested=true;
@@ -1764,9 +1768,23 @@ el('monthly-clear').addEventListener('click',()=>{
 function showWeeklyProfit(message){
  const card=el('weekly-profit');
  if(!card)return;
- card.textContent=goalFx?goalCurrency.format(weeklySales*0.16*goalFx.rate):'—';
- card.title='周销售额 × 16% × USD/CNY 汇率';
- el('weekly-profit-fx').textContent=goalFx?'汇率 '+goalFx.rate+' · '+goalFx.date
+ let profitUsd=0;
+ const rates=[];
+ for(const [month,cents] of weeklySalesByMonth){
+  let value;
+  if(month===goalMonth)value=el('goal-margin').value;
+  else{
+   try{value=JSON.parse(localStorage.getItem(goalKey(month)))?.margin;}
+   catch{value=null;}
+  }
+  const rate=value!=null&&value!==''&&Number(value)>=0&&Number(value)<=100?Number(value):16;
+  profitUsd+=cents*rate/10000;
+  rates.push((weeklySalesByMonth.size>1?month+' ':'')+rate+'%');
+ }
+ const label=rates.length?'净毛利率 '+rates.join('、')+' · ':'';
+ card.textContent=goalFx?goalCurrency.format(profitUsd*goalFx.rate):'—';
+ card.title=label+'按各月销售额 × 当月净毛利率 × USD/CNY 汇率加总';
+ el('weekly-profit-fx').textContent=goalFx?label+'汇率 '+goalFx.rate+' · '+goalFx.date
   :message?.includes('获取中')?'正在获取汇率':'可在业绩看板获取或填写汇率';
 }
 function showGoalFx(message){
