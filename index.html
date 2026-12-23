@@ -25,13 +25,13 @@ form{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:end;flex:1}label{displ
 <main class="wrap"><div id="analysis" hidden><div id="cards" class="cards"></div>
 <section><div class="section-title"><div class="tag-heading"><h2>产品表现明细</h2><button type="button" class="primary" id="save-product-tags">保存标签</button></div><div id="product-tag-status" class="muted" role="status"></div><div class="muted">广告指标按日期区间完全匹配的 Walmart 产品表现表展示。可同时选择本周和上周的导出文件。30天日均需导入产品表现表，悬停表头可查看来源。</div></div><div class="toolbar report-filters"><div id="period-control" hidden><label>分析周<select id="week"></select></label></div><label>店铺<select id="shop"><option value="">全部店铺</option><option>Walmart-07-US</option><option>Walmart-21-US</option></select></label><label>产品负责人<select id="owner"></select></label><label>排序<select id="sort"><option value="units">销量降序</option><option value="money">销售额降序</option></select></label><label>搜索<input id="query" placeholder="商品名、Item ID、SKU 或 MSKU"></label><button type="button" id="report-apply">确认筛选</button><button type="button" id="report-clear">取消筛选</button><button type="button" id="import-product-tags">导入标签</button><input type="file" id="product-tag-file" accept=".xlsx" hidden></div><div class="scroll"><table class="report-table"><caption id="count"></caption><colgroup><col style="width:170px"><col style="width:105px"><col style="width:125px"><col style="width:120px"><col style="width:72px"><col style="width:85px"><col style="width:102px"><col style="width:102px"><col style="width:125px"><col style="width:108px"><col style="width:145px"><col style="width:102px"><col style="width:113px"><col style="width:102px"><col style="width:125px"><col style="width:112px"><col style="width:105px"><col style="width:113px"><col style="width:113px"><col style="width:108px"><col style="width:125px"><col style="width:120px"></colgroup><thead><tr><th>MSKU</th><th>SKU</th><th>Item ID</th><th>商品</th><th>产品标签</th><th>评分</th><th>评论数</th><th id="current-units">本周销量</th><th id="previous-units">上周销量</th><th>销售额</th><th id="report-wfs-stock">WFS可售</th><th title="取 WFS 库存表的标发在途(数量)">在途</th><th title="按店铺和 SKU 汇总清溪仓可用量；未标店铺的库存不计入">本地可用</th><th id="average-heading" title="来源：Walmart 产品表现表的 30天日均">30天日均</th><th title="WFS 可用量 ÷ 日均销量">可售天数</th><th>广告花费</th><th>本周Tacos</th><th>上周ACOS</th><th>本周ACOS</th><th title="（本周ACOS − 上周ACOS）÷ 上周ACOS">环比上周</th><th title="广告订单量 ÷ 点击量">本周CVR</th><th>广告销售额</th><th>广告单占比</th></tr></thead><tbody id="rows"></tbody></table></div></section></div></main></div><div id="board-decisions" class="wrap" hidden><main><section class="empty-board"><h2>本周待决策</h2><div class="toolbar inventory-filters"><label>店铺<select id="decision-shop"></select></label><label>产品标签<select id="decision-tag"></select></label><label>搜索<input id="decision-query" type="search" placeholder="店铺、SKU 或 MSKU"></label><label>导入本页产品标签<input id="decision-tag-file" type="file" accept=".xlsx" aria-describedby="decision-tag-status"></label><small id="decision-tag-status" role="status">Excel 表头需包含 SKU、MSKU 或 Item ID，以及产品标签。</small></div><p id="decision-status" class="muted" role="status"></p><div class="scroll"><table style="min-width:1450px"><thead><tr><th scope="col">店铺</th><th scope="col">SKU</th><th scope="col">MSKU</th><th scope="col">产品标签</th><th scope="col">近7天销量</th><th scope="col">WFS可售</th><th scope="col">预计可售天数</th><th scope="col">待决策原因</th><th scope="col">当前情况</th><th scope="col">补货</th><th scope="col">销售</th><th scope="col">广告</th><th scope="col">复盘日期</th><th scope="col">操作</th></tr></thead><tbody id="decision-rows"></tbody></table></div></section></main></div><div id="board-monthly" class="wrap" hidden><main><section class="empty-board"><h2>业绩看板</h2><p id="monthly-period" class="muted"></p><p id="monthly-status" class="muted">请先在「报表导入」导入报表。</p><section class="goal-panel" aria-labelledby="goal-title">
  <div class="goal-head"><h2 id="goal-title">每月目标进度</h2><form id="goal-form">
-  <button type="button" id="goal-fetch-fx">获取实时汇率</button><div class="goal-fx-fields"><label>手动汇率（备用）<input id="goal-fx-manual" type="number" min="0.0001" step="any" placeholder="USD/CNY"></label><div id="goal-fx-status" class="muted" role="status">USD/CNY 未获取</div></div><label>目标毛利润（人民币）<input id="goal-target" type="number" min="0.01" step="0.01"></label>
+  <label>目标净毛利率（%）<input id="goal-margin" type="number" min="0" max="100" step="any" value="16" placeholder="16"></label><button type="button" id="goal-fetch-fx">获取实时汇率</button><div class="goal-fx-fields"><label>手动汇率（备用）<input id="goal-fx-manual" type="number" min="0.0001" step="any" placeholder="USD/CNY"></label><div id="goal-fx-status" class="muted" role="status">USD/CNY 未获取</div></div><label>目标毛利润（人民币）<input id="goal-target" type="number" min="0.01" step="0.01"></label>
   <label>已统计天数<input id="goal-days" type="number" min="0" step="1" placeholder="自动"></label>
   <button type="submit" class="primary">保存目标</button>
  </form></div>
  <div class="goal-cards"><div><span>月份</span><strong id="goal-view-month">—</strong></div><div><span>目标毛利润</span><strong id="goal-view-target">—</strong></div><div><span>当前毛利润</span><strong id="goal-view-actual">—</strong></div><div><span>完成进度</span><strong id="goal-view-progress">—</strong></div><div><span>应完成进度</span><strong id="goal-view-expected">—</strong></div></div>
  <div id="goal-track" class="goal-track" role="img" aria-label="完成进度"><div id="goal-fill"></div><span id="goal-marker"></span></div>
- <p id="goal-status" class="muted" role="status">当前毛利润为估算值，按销售额 × 16% × USD/CNY 汇率计算。竖线表示应完成进度。</p>
+ <p class="muted">当前毛利润为估算值，按销售额 × <span id="goal-rate-label">16%</span> × USD/CNY 汇率计算。竖线表示应完成进度。</p><p id="goal-status" class="muted" role="status"></p>
 </section><div id="monthly-cards" class="cards" aria-live="polite">
  <div class="card"><div>销售额</div><div id="monthly-total-sales" class="value">—</div></div>
  <div class="card"><div>销量</div><div id="monthly-total-units" class="value">—</div></div>
@@ -322,11 +322,10 @@ const monthlyFilterIds=['monthly-shop','monthly-owner','monthly-available','mont
 let monthlyFilters=['','','',''];
 let appliedMonth='';
 let goalMonth='', goalAutoDays=0, goalMonthDays=0;
-const goalFields=['target','days'];
+const goalFields=['target','days','margin'];
 const goalCurrency=new Intl.NumberFormat('zh-CN',{style:'currency',currency:'CNY',minimumFractionDigits:2,maximumFractionDigits:2});
 const goalFxKey='walmart-usd-cny-rate';
 let goalFx=null, goalSales=null, weeklySales=null, weeklyFxRequested=false;
-const goalHint='当前毛利润为估算值，按销售额 × 16% × USD/CNY 汇率计算。竖线表示应完成进度。';
 const goalKey=month=>'walmart-monthly-goal-cny:'+month;
 function renderGoal(){
  const read=field=>{
@@ -334,7 +333,9 @@ function renderGoal(){
   return input.value!==''&&input.validity.valid?input.valueAsNumber:null;
  };
  const target=read('target'),days=read('days')??goalAutoDays;
- const actual=goalSales!=null&&goalFx?goalSales*0.16*goalFx.rate:null;
+ const margin=read('margin')??16;
+ el('goal-rate-label').textContent=margin+'%';
+ const actual=goalSales!=null&&goalFx?goalSales*margin/100*goalFx.rate:null;
  const progress=target>0&&actual!=null?actual/target:null;
  const expected=days/goalMonthDays;
  const width=value=>Math.min(100,Math.max(0,value*100));
@@ -354,10 +355,11 @@ function setGoalMonth(month,days,monthDays){
  if(goalMonth!==month){
   goalMonth=month;
   let saved={};
-  el('goal-status').textContent=goalHint;
+  el('goal-status').textContent='';
   try{saved=JSON.parse(localStorage.getItem(goalKey(month)))||{};}
   catch{el('goal-status').textContent='无法读取此月份保存的目标。';}
   for(const field of goalFields)el('goal-'+field).value=saved[field]??'';
+  el('goal-margin').value=saved.margin||'16';
  }
  renderGoal();
 }
@@ -1812,6 +1814,7 @@ el('goal-form').addEventListener('input',()=>{
 el('goal-form').addEventListener('submit',event=>{
  event.preventDefault();
  try{
+  if(!el('goal-margin').value)el('goal-margin').value=16;
   const values=Object.fromEntries(goalFields.map(field=>[field,el('goal-'+field).value]));
   localStorage.setItem(goalKey(goalMonth),JSON.stringify(values));
   el('goal-status').textContent='已保存 '+goalMonth+' 的目标。';
