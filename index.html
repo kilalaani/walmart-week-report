@@ -44,7 +44,12 @@ form{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:end;flex:1}label{displ
   <div class="scroll"><table class="age-table"><thead><tr><th scope="col">店铺</th><th scope="col">3个月内库龄</th><th scope="col">超3个月库龄</th></tr></thead><tbody id="age-rows"></tbody></table></div>
   <div class="age-chart"><div id="age-pie" role="img" aria-label="暂无库龄数据"></div><div><div id="age-legend"></div><div class="inventory-health muted"><div id="inventory-health-value" role="status">库存健康度=—</div><div>库存健康度=近30天没有销量的金额 / 在仓所有库存金额</div></div></div></div>
  </div>
-</div><div class="toolbar inventory-filters"><label>店铺<select id="inventory-shop"></select></label><label>产品负责人<select id="inventory-owner"></select></label><label>商品状态<select id="inventory-state"></select></label><label>WFS可售&gt;0<select id="inventory-available"><option value="">不限</option><option value="yes">是（大于 0）</option><option value="no">否（小于或等于 0）</option></select></label><label>WFS在仓近30天无销量<select id="inventory-no-sales"><option value="">不限</option><option value="yes">仅看在仓无销量</option></select></label><button type="button" class="primary" id="inventory-apply">确认筛选</button><button type="button" id="inventory-clear">取消筛选</button></div><p id="inventory-no-sales-status" class="muted" role="status" hidden></p><div id="inventory-scroll" class="scroll" hidden><table class="inventory-table"><colgroup><col style="width:150px"><col style="width:165px"><col style="width:240px"><col style="width:110px"><col style="width:100px"><col style="width:125px"><col style="width:145px"><col style="width:145px"><col style="width:165px"><col style="width:170px"><col style="width:165px"><col style="width:170px"><col style="width:170px"><col style="width:175px"><col style="width:170px"><col style="width:175px"><col style="width:125px"><col style="width:125px"></colgroup><thead><tr><th scope="col">店铺</th><th scope="col">MSKU</th><th scope="col">品名</th><th scope="col">商品状态</th><th scope="col">WFS可售</th><th scope="col">WFS可售成本</th><th scope="col">3个月内库龄数量</th><th scope="col">3个月内库龄成本</th><th scope="col">3-6个月内库龄数量</th><th scope="col">3-6个月内库龄(成本)</th><th scope="col">6-9个月内库龄数量</th><th scope="col">6-9个月内库龄(成本)</th><th scope="col">9-12个月内库龄数量</th><th scope="col">9-12个月内库龄(成本)</th><th scope="col">超12个月内库龄数量</th><th scope="col">超12个月内库龄(成本)</th><th scope="col">总库存(数量)</th><th scope="col">总库存(成本)</th></tr></thead><tbody id="inventory-rows"></tbody></table></div><p id="inventory-count" class="muted" aria-live="polite">已展示 0 行数据</p></section></main></div><div id="board-depreciation" class="wrap" hidden><main><section class="empty-board"><h2>每月存货跌价</h2><div class="toolbar inventory-filters">
+</div><section id="age-top" style="margin:12px 0" hidden>
+<h3 style="margin:0 0 8px;font-size:15px">超过3个月库龄 · 库存金额前5名</h3>
+<div class="scroll"><table style="min-width:960px;table-layout:auto"><thead><tr>
+<th>店铺</th><th>MSKU</th><th>3个月内库龄数量</th><th>3个月内库存金额</th><th>超过3个月库龄数量</th><th>超过3个月库龄金额</th>
+</tr></thead><tbody id="age-top-rows"></tbody></table></div>
+<small class="muted" id="age-top-share"></small></section><div class="toolbar inventory-filters"><label>店铺<select id="inventory-shop"></select></label><label>产品负责人<select id="inventory-owner"></select></label><label>商品状态<select id="inventory-state"></select></label><label>WFS可售&gt;0<select id="inventory-available"><option value="">不限</option><option value="yes">是（大于 0）</option><option value="no">否（小于或等于 0）</option></select></label><label>WFS在仓近30天无销量<select id="inventory-no-sales"><option value="">不限</option><option value="yes">仅看在仓无销量</option></select></label><button type="button" class="primary" id="inventory-apply">确认筛选</button><button type="button" id="inventory-clear">取消筛选</button></div><p id="inventory-no-sales-status" class="muted" role="status" hidden></p><div id="inventory-scroll" class="scroll" hidden><table class="inventory-table"><colgroup><col style="width:150px"><col style="width:165px"><col style="width:240px"><col style="width:110px"><col style="width:100px"><col style="width:125px"><col style="width:145px"><col style="width:145px"><col style="width:165px"><col style="width:170px"><col style="width:165px"><col style="width:170px"><col style="width:170px"><col style="width:175px"><col style="width:170px"><col style="width:175px"><col style="width:125px"><col style="width:125px"></colgroup><thead><tr><th scope="col">店铺</th><th scope="col">MSKU</th><th scope="col">品名</th><th scope="col">商品状态</th><th scope="col">WFS可售</th><th scope="col">WFS可售成本</th><th scope="col">3个月内库龄数量</th><th scope="col">3个月内库龄成本</th><th scope="col">3-6个月内库龄数量</th><th scope="col">3-6个月内库龄(成本)</th><th scope="col">6-9个月内库龄数量</th><th scope="col">6-9个月内库龄(成本)</th><th scope="col">9-12个月内库龄数量</th><th scope="col">9-12个月内库龄(成本)</th><th scope="col">超12个月内库龄数量</th><th scope="col">超12个月内库龄(成本)</th><th scope="col">总库存(数量)</th><th scope="col">总库存(成本)</th></tr></thead><tbody id="inventory-rows"></tbody></table></div><p id="inventory-count" class="muted" aria-live="polite">已展示 0 行数据</p></section></main></div><div id="board-depreciation" class="wrap" hidden><main><section class="empty-board"><h2>每月存货跌价</h2><div class="toolbar inventory-filters">
 <label>导入存货跌价表<input id="depreciation-file" type="file" accept=".xlsx"></label>
 <label>订单来源<select id="depreciation-channel"><option value="">全部来源</option></select></label>
 <label>备货人<select id="depreciation-owner"><option value="">全部备货人</option></select></label>
@@ -140,6 +145,35 @@ function renderPricing(){
  }));
 }
 let inventoryRows=[], shownInventory=[], ageMode='quantity';
+function renderAgeTopFive(rows){
+ const groups=new Map();
+ for(const row of rows){
+  const [shop,msku]=row;
+  const key=JSON.stringify([shop,msku]);
+  const item=groups.get(key)||{shop,msku,recentQty:0,recentCost:0,olderQty:0,olderCost:0};
+  item.recentQty+=number(row[6]);
+  item.recentCost+=number(row[7]);
+  for(const column of [8,10,12,14]){
+   item.olderQty+=number(row[column]);
+   item.olderCost+=number(row[column+1]);
+  }
+  groups.set(key,item);
+ }
+ const items=[...groups.values()];
+ const total=items.reduce((sum,item)=>sum+item.olderCost,0);
+ const top=items.filter(item=>item.olderCost>0).sort((a,b)=>b.olderCost-a.olderCost).slice(0,5);
+ const subtotal=top.reduce((sum,item)=>sum+item.olderCost,0);
+ const cost=new Intl.NumberFormat('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+ el('age-top').hidden=!rows.length;
+ el('age-top-rows').replaceChildren(...top.map(item=>{
+  const tr=document.createElement('tr');
+  for(const value of [item.shop,item.msku,item.recentQty,cost.format(item.recentCost),item.olderQty,cost.format(item.olderCost)]){
+   tr.insertCell().textContent=value;
+  }
+  return tr;
+ }));
+ el('age-top-share').textContent='该滞销前5的sku存货跌价占比='+(total>0?(subtotal/total*100).toFixed(2)+'%':'—');
+}
 function renderInventoryAge(){
  const cost=ageMode==='cost';
  const format=new Intl.NumberFormat('zh-CN',cost?{minimumFractionDigits:2,maximumFractionDigits:2}:{maximumFractionDigits:0});
@@ -229,6 +263,7 @@ function renderInventory(){
  el('inventory-health-value').title=period?.covered?'销量区间 '+period.from+' 至 '+period.to:'需导入覆盖至少 30 天的销量统计表';
  const rows=noSales?candidates.filter(row=>period?.covered&&Number(row[19])>0&&outOfSales(row)):candidates;
  shownInventory=rows;
+ renderAgeTopFive(rows);
  renderInventoryAge();
  el('inventory-scroll').hidden=!rows.length;
  el('inventory-count').textContent='已展示 '+rows.length+' 行数据';
